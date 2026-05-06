@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>The Athlete's Playbook — Ratelle & McConnell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0a;--surface:#111;--surface2:#1a1a1a;--surface3:#222;--border:#2a2a2a;
+  --text:#e8e4dc;--text-dim:#888;--text-muted:#555;
+  --accent:#e8c547;--accent2:#ff5c35;--accent3:#4ecdc4;--accent4:#a855f7;
+  --green:#22c55e;--red:#ef4444;--orange:#f97316;--blue:#3b82f6;
+  --kpi-power:#ff5c35;--kpi-vo2:#3b82f6;--kpi-lactate:#a855f7;
+  --kpi-mixed:#e8c547;--kpi-strength:#22c55e;--kpi-metcon:#f97316;--kpi-aerobic:#4ecdc4;
+  --fd:Bebas Neue,sans-serif;--fs:DM Serif Display,Georgia,serif;
+  --fm:IBM Plex Mono,monospace;--fb:Instrument Sans,sans-serif;
+  --r:6px;--rl:12px;--tr:0.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.3}
+.app{display:flex;min-height:100vh}
+/* SIDEBAR */
+.sidebar{width:260px;min-width:260px;background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column;transition:transform .3s ease}
+.sb-logo{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-logo .t{font-family:var(--fd);font-size:22px;letter-spacing:2px;color:var(--accent);line-height:1.1}
+.sb-logo .s{font-family:var(--fm);font-size:10px;color:var(--text-muted);letter-spacing:1px;margin-top:4px;text-transform:uppercase}
+.sb-nav{flex:1;padding:12px 0;overflow-y:auto}
+.ns{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;padding:12px 20px 6px}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;color:var(--text-dim);font-size:13px;font-weight:500;border-left:2px solid transparent;transition:all var(--tr);text-decoration:none}
+.ni:hover{color:var(--text);background:var(--surface2);border-left-color:var(--border)}
+.ni.active{color:var(--accent);background:rgba(232,197,71,.07);border-left-color:var(--accent)}
+.nd{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.nb{font-family:var(--fm);font-size:9px;padding:2px 5px;border-radius:3px;background:var(--surface3);color:var(--text-muted);margin-left:auto}
+.sb-footer{padding:16px 20px;border-top:1px solid var(--border);font-family:var(--fm);font-size:10px;color:var(--text-muted);line-height:1.8}
+/* MAIN */
+.main{margin-left:260px;flex:1;min-height:100vh}
+/* MOBILE HEADER */
+.mh{display:none;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:90}
+.hbg{width:28px;height:28px;display:flex;flex-direction:column;justify-content:space-around;cursor:pointer;padding:2px}
+.hbg span{height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+/* HERO */
+.hero{padding:60px 48px 40px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.hero::after{content:'W2';position:absolute;right:-20px;top:-20px;font-family:var(--fd);font-size:260px;color:rgba(232,197,71,.03);pointer-events:none;line-height:1}
+.hero-ey{font-family:var(--fm);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.hero-ti{font-family:var(--fd);font-size:clamp(52px,7vw,96px);line-height:.95;letter-spacing:2px;color:var(--text);margin-bottom:20px}
+.hero-ti span{color:var(--accent)}
+.hero-de{max-width:640px;color:var(--text-dim);font-size:15px;line-height:1.7;margin-bottom:32px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.htag{font-family:var(--fm);font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid;letter-spacing:.5px}
+.tw{border-color:var(--accent);color:var(--accent);background:rgba(232,197,71,.08)}
+.tb{border-color:var(--accent3);color:var(--accent3);background:rgba(78,205,196,.08)}
+.tk{border-color:var(--border);color:var(--text-dim)}
+/* SECTIONS */
+.section{padding:48px 48px;border-bottom:1px solid var(--border);display:none}
+.section.active{display:block}
+.sh{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.sn{font-family:var(--fd);font-size:64px;line-height:1;color:var(--surface3);flex-shrink:0;user-select:none}
+.st{font-family:var(--fd);font-size:40px;letter-spacing:1px;line-height:1;color:var(--text)}
+.st span{color:var(--accent)}
+.sm{font-family:var(--fm);font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-top:6px;text-transform:uppercase}
+/* CARDS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:32px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px;position:relative;overflow:hidden;transition:border-color var(--tr),transform var(--tr)}
+.pcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--card-accent,var(--accent))}
+.pn{font-family:var(--fd);font-size:48px;line-height:1;color:var(--surface3);margin-bottom:8px}
+.pt{font-family:var(--fs);font-size:18px;color:var(--text);margin-bottom:8px;line-height:1.3}
+.pd{font-size:13px;color:var(--text-dim);line-height:1.6}
+.ptag{display:inline-block;margin-top:12px;font-family:var(--fm);font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:3px;background:var(--surface3);color:var(--text-muted);text-transform:uppercase}
+/* KPI */
+.kpi-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl)}
+.kpi-item{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;letter-spacing:.5px}
+.kpi-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.kpi{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:10px;padding:3px 8px;border-radius:3px;letter-spacing:.5px;font-weight:600;white-space:nowrap}
+.kPOWER{background:rgba(255,92,53,.15);color:var(--kpi-power)}
+.kVO2{background:rgba(59,130,246,.15);color:var(--kpi-vo2)}
+.kLT{background:rgba(168,85,247,.15);color:var(--kpi-lactate)}
+.kMIXED{background:rgba(232,197,71,.15);color:var(--kpi-mixed)}
+.kSTR{background:rgba(34,197,94,.15);color:var(--kpi-strength)}
+.kMETCON{background:rgba(249,115,22,.15);color:var(--kpi-metcon)}
+.kAER{background:rgba(78,205,196,.15);color:var(--kpi-aerobic)}
+/* PROGRAM TABLE */
+.prog{margin-bottom:40px}
+.ph{display:flex;align-items:center;gap:16px;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl) var(--rl) 0 0;border-bottom:none;cursor:pointer;user-select:none}
+.ph:hover{background:var(--surface2)}
+.pt2{font-family:var(--fd);font-size:22px;letter-spacing:1px;color:var(--text);flex:1}
+.pw{font-family:var(--fm);font-size:11px;color:var(--text-muted);letter-spacing:1px}
+.pchev{color:var(--text-muted);transition:transform .3s;flex-shrink:0;font-size:14px}
+.pchev.open{transform:rotate(180deg)}
+.pb{border:1px solid var(--border);border-radius:0 0 var(--rl) var(--rl);overflow:hidden}
+.pb.col{display:none}
+/* DAY */
+.dc{border-bottom:1px solid var(--border)}
+.dc:last-child{border-bottom:none}
+.dh{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface2);cursor:pointer;user-select:none}
+.dh:hover{background:var(--surface3)}
+.dl{font-family:var(--fd);font-size:16px;letter-spacing:1px;color:var(--accent);min-width:64px}
+.dn{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.dk{display:flex;gap:4px;flex-wrap:wrap}
+.dchev{color:var(--text-muted);font-size:12px;transition:transform .3s}
+.dchev.open{transform:rotate(90deg)}
+.db{overflow-x:auto}
+.db.col{display:none}
+/* TABLE */
+.xt{width:100%;border-collapse:collapse;font-size:13px}
+.xt th{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;padding:10px 16px;text-align:left;background:rgba(0,0,0,.3);border-bottom:1px solid var(--border);white-space:nowrap}
+.xt td{padding:10px 16px;border-bottom:1px solid rgba(42,42,42,.5);vertical-align:top;color:var(--text-dim)}
+.xt tr:last-child td{border-bottom:none}
+.xt tr:hover td{background:rgba(255,255,255,.02)}
+.xn{color:var(--text)!important;font-weight:600}
+.xn a{color:var(--accent)!important;text-decoration:none;border-bottom:1px dotted rgba(232,197,71,.4)}
+.xn a:hover{border-bottom-style:solid}
+.xs,.xr{font-family:var(--fm)!important;font-size:12px!important;color:var(--text)!important}
+.xi{font-family:var(--fm)!important;font-size:11px!important}
+.xnote{font-size:12px!important;color:var(--text-muted)!important;max-width:280px}
+.xtempo{font-family:var(--fm)!important;font-size:11px!important;color:var(--accent3)!important}
+.xrest{font-family:var(--fm)!important;font-size:11px!important}
+/* CALLOUTS */
+.co{border-left:3px solid;padding:14px 18px;margin:16px 0;border-radius:0 var(--r) var(--r) 0;font-size:13px;line-height:1.6}
+.co-y{border-color:var(--accent);background:rgba(232,197,71,.05);color:var(--text-dim)}
+.co-y strong{color:var(--accent)}
+.co-r{border-color:var(--kpi-power);background:rgba(255,92,53,.05)}
+.co-r strong{color:var(--kpi-power)}
+.co-b{border-color:var(--blue);background:rgba(59,130,246,.05)}
+.co-b strong{color:var(--blue)}
+.co-g{border-color:var(--green);background:rgba(34,197,94,.05)}
+.co-g strong{color:var(--green)}
+/* CONCEPT GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:24px 0}
+.ccard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:18px}
+.ci{font-size:22px;margin-bottom:10px}
+.ct{font-family:var(--fs);font-size:16px;color:var(--text);margin-bottom:6px}
+.cb{font-size:12px;color:var(--text-dim);line-height:1.6}
+/* RPE SCALE */
+.rpe-scale{display:flex;gap:3px;margin:20px 0;flex-wrap:wrap}
+.rpe-b{flex:1;min-width:48px;padding:10px 6px;text-align:center;border-radius:var(--r);cursor:default}
+.rpe-n{font-family:var(--fd);font-size:22px;line-height:1}
+.rpe-l{font-family:var(--fm);font-size:8px;letter-spacing:.5px;margin-top:4px;color:rgba(255,255,255,.6)}
+/* FLOW LIST */
+.fl{list-style:none;margin:20px 0}
+.fi{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.fi:last-child{border-bottom:none}
+.fn{font-family:var(--fd);font-size:36px;line-height:1;color:var(--accent);flex-shrink:0;min-width:44px}
+.ftt{font-family:var(--fs);font-size:17px;color:var(--text);margin-bottom:6px}
+.fd2{font-size:13px;color:var(--text-dim);line-height:1.6}
+/* TABS */
+.tbar{display:flex;gap:2px;margin-bottom:28px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tbtn{font-family:var(--fm);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;cursor:pointer;color:var(--text-muted);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all var(--tr);white-space:nowrap}
+.tbtn:hover{color:var(--text)}
+.tbtn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tc{display:none}
+.tc.active{display:block}
+/* BIG QUOTE */
+.bq{font-family:var(--fs);font-style:italic;font-size:clamp(18px,2.5vw,26px);line-height:1.5;color:var(--text-dim);border-left:3px solid var(--accent);padding:16px 24px;margin:28px 0;background:rgba(232,197,71,.03)}
+.bq span{color:var(--accent)}
+/* HEADINGS & TEXT */
+h2{font-family:var(--fs);font-size:26px;color:var(--text);margin:32px 0 16px;line-height:1.3}
+h3{font-family:var(--fb);font-size:16px;font-weight:700;color:var(--text);margin:24px 0 10px;letter-spacing:.3px}
+p{color:var(--text-dim);line-height:1.7;margin-bottom:12px;font-size:14px}
+ul,ol{color:var(--text-dim);padding-left:20px;margin-bottom:12px}
+li{margin-bottom:6px;font-size:14px;line-height:1.6}
+li strong{color:var(--text)}
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;display:none}
+.overlay.active{display:block}
+/* SCROLL TOP */
+.sctop{position:fixed;bottom:24px;right:24px;width:40px;height:40px;background:var(--surface);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-dim);font-size:16px;transition:all var(--tr);z-index:50;opacity:0;pointer-events:none}
+.sctop.vis{opacity:1;pointer-events:all}
+.sctop:hover{border-color:var(--accent);color:var(--accent)}
+/* OV GRID */
+.ovg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.ovc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:18px;text-align:center}
+.ovn{font-family:var(--fd);font-size:42px;line-height:1;color:var(--accent)}
+.ovu{font-family:var(--fm);font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.ovl{font-size:13px;color:var(--text-dim);margin-top:6px}
+/* PYRAMID */
+.pyr{display:flex;flex-direction:column;gap:4px;margin:20px 0;align-items:center}
+.pyrl{border-radius:var(--r);padding:12px 20px;text-align:center;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.5px;color:#000}
+/* ENERGY BARS */
+.ebar{display:flex;align-items:center;gap:12px;margin:8px 0}
+.elbl{font-family:var(--fm);font-size:11px;color:var(--text-dim);min-width:140px}
+.etrk{flex:1;height:8px;background:var(--surface3);border-radius:100px;overflow:hidden}
+.efll{height:100%;border-radius:100px}
+.eval{font-family:var(--fm);font-size:11px;color:var(--text-muted);min-width:80px;text-align:right}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mh{display:flex}
+  .hero{padding:32px 24px 28px}
+  .section{padding:28px 20px}
+  .hero::after{display:none}
+}
+@media(max-width:600px){
+  .pgrid,.cgrid{grid-template-columns:1fr}
+  .ovg{grid-template-columns:1fr 1fr}
+  .rpe-scale{gap:2px}
+  .rpe-b{min-width:36px;padding:8px 4px}
+  .rpe-n{font-size:18px}
+  .rpe-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSB()"></div>
+
+<nav class="sidebar" id="sb">
+  <div class="sb-logo">
+    <div class="t">THE ATHLETE'S<br>PLAYBOOK</div>
+    <div class="s">Ratelle × McConnell · 3 Books</div>
+  </div>
+  <div class="sb-nav">
+    <div class="ns">Overview</div>
+    <a class="ni active" onclick="show('s-intro',this)"><span class="nd" style="background:var(--accent)"></span>Introduction</a>
+    <a class="ni" onclick="show('s-fw',this)"><span class="nd" style="background:var(--accent2)"></span>Unified Framework</a>
+    <a class="ni" onclick="show('s-kpi',this)"><span class="nd" style="background:var(--accent3)"></span>KPI Reference Guide</a>
+    <div class="ns" style="margin-top:8px">Programs</div>
+    <a class="ni" onclick="show('s-hoss',this)"><span class="nd" style="background:var(--green)"></span>The Hoss Project<span class="nb">10 wk</span></a>
+    <a class="ni" onclick="show('s-launch',this)"><span class="nd" style="background:var(--orange)"></span>Launch 2.0<span class="nb">4 ph</span></a>
+    <a class="ni" onclick="show('s-unit',this)"><span class="nd" style="background:var(--accent4)"></span>HOSS+UNIT<span class="nb">9 wk</span></a>
+    <div class="ns" style="margin-top:8px">Deep Dives</div>
+    <a class="ni" onclick="show('s-cond',this)"><span class="nd" style="background:var(--kpi-aerobic)"></span>Conditioning Engine</a>
+    <a class="ni" onclick="show('s-oly',this)"><span class="nd" style="background:var(--accent)"></span>Olympic Lifting Guide</a>
+    <a class="ni" onclick="show('s-meth',this)"><span class="nd" style="background:var(--text-dim)"></span>Training Methods</a>
+  </div>
+  <div class="sb-footer">Sources:<br>Will Ratelle — The Hoss Project<br>Will Ratelle — Launch 2.0<br>Ratelle × McConnell — HOSS+UNIT</div>
+</nav>
+
+<div class="main">
+  <div class="mh">
+    <div class="hbg" onclick="openSB()"><span></span><span></span><span></span></div>
+    <div style="font-family:var(--fd);font-size:18px;letter-spacing:2px;color:var(--accent)">THE ATHLETE'S PLAYBOOK</div>
+    <div style="width:28px"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ey">Master Reference · 3 Training Systems</div>
+    <h1 class="hero-ti">THE ATHLETE'S<br><span>PLAYBOOK</span></h1>
+    <p class="hero-de">A comprehensive distillation of three programs by Will Ratelle and Blaine McConnell — covering strength, hypertrophy, explosive power, sprinting, jumping, Olympic lifting, and conditioning. Every session annotated with KPIs, RPE targets, stimulus type, and strategy.</p>
+    <div class="hero-tags">
+      <span class="htag tw">Will Ratelle</span>
+      <span class="htag tb">Blaine McConnell</span>
+      <span class="htag tk">The Hoss Project</span>
+      <span class="htag tk">Launch 2.0</span>
+      <span class="htag tk">HOSS+UNIT</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ -->
+  <!-- INTRO                          -->
+  <!-- ══════════════════════════════ -->
+  <section class="section active" id="s-intro">
+    <div class="sh"><div class="sn">00</div><div><div class="st">INTRO &amp; <span>AUTHORS</span></div><div class="sm">Context · Philosophy · Who This Is For</div></div></div>
+
+    <div class="tbar">
+      <button class="tbtn active" onclick="tab(this,'ti-who')">Who Are They</button>
+      <button class="tbtn" onclick="tab(this,'ti-books')">The 3 Books</button>
+      <button class="tbtn" onclick="tab(this,'ti-who4')">Who Is This For</button>
+    </div>
+
+    <div class="tc active" id="ti-who">
+      <div class="cgrid">
+        <div class="ccard" style="border-color:rgba(232,197,71,.3)">
+          <div class="ci">🏋️</div><div class="ct">Will Ratelle</div>
+          <div class="cb">Former elite athlete, founder of W2 Performance. 5'10", 240 lbs, can dunk a basketball. His philosophy: train for genuine athletic ability — be strong, explosive, powerful, and resilient. Combines sports science with hard-won practical wisdom. Author of The Hoss Project, Launch 2.0, and co-author of HOSS+UNIT.</div>
+        </div>
+        <div class="ccard" style="border-color:rgba(78,205,196,.3)">
+          <div class="ci">⚡</div><div class="ct">Blaine McConnell</div>
+          <div class="cb">Former elite athlete, coaching partner to Will Ratelle. Co-creator of HOSS+UNIT. Near-identical coaching philosophy — both believe everyone should train like an athlete: sprint, jump, Olympic lift, and strength train as a unified approach to physical development.</div>
+        </div>
+      </div>
+      <div class="co co-y"><strong>Core Shared Belief:</strong> Everyone can and should train like an athlete. Being strong is not enough — you must also be explosive, fast, and conditioned. The weight room is a tool to support athletic output, not an end in itself.</div>
+    </div>
+
+    <div class="tc" id="ti-books">
+      <div class="pgrid">
+        <div class="pcard" style="--card-accent:var(--green)">
+          <div class="pn">01</div><div class="pt">The Hoss Project</div>
+          <div class="pd">A 10-week strength &amp; hypertrophy program biased toward gaining strength and muscle mass while staying athletic. Phases 1–5 with plyometrics and sprints woven in. Ideal for those who want to get bigger and stronger without sacrificing athleticism.</div>
+          <span class="ptag">Strength + Hypertrophy Primary</span>
+        </div>
+        <div class="pcard" style="--card-accent:var(--orange)">
+          <div class="pn">02</div><div class="pt">Launch 2.0</div>
+          <div class="pd">An advanced 4-phase athletic performance program where sprinting and jumping are the TOP priorities. Weight room work is minimal — its job is to support explosive ability. Designed for advanced athletes who already have a solid strength base.</div>
+          <span class="ptag">Speed + Jump Primary</span>
+        </div>
+        <div class="pcard" style="--card-accent:var(--accent4)">
+          <div class="pn">03</div><div class="pt">HOSS+UNIT</div>
+          <div class="pd">A 9-week collaboration combining Ratelle's and McConnell's approaches. A true athlete's program: sprint, jump, Olympic lift, and strength train in one cohesive system. 6 training days per week with a dedicated aerobic day. 3 phases × 3 weeks.</div>
+          <span class="ptag">Full Athlete Development</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc" id="ti-who4">
+      <div class="pgrid">
+        <div class="pcard" style="--card-accent:var(--green)">
+          <div class="pt">Use The Hoss Project if…</div>
+          <div class="pd">You want to primarily gain strength and size but stay athletic. You're comfortable with barbell lifts. You want a structured hypertrophy/strength block, or you're not in an active sport season.</div>
+        </div>
+        <div class="pcard" style="--card-accent:var(--orange)">
+          <div class="pt">Use Launch 2.0 if…</div>
+          <div class="pd">You're already strong and want to maximize jumping, sprinting, and overall athletic expression. You have 2+ years of training history. You play a sport and need the movement qualities that express your strength. Advanced athlete.</div>
+        </div>
+        <div class="pcard" style="--card-accent:var(--accent4)">
+          <div class="pt">Use HOSS+UNIT if…</div>
+          <div class="pd">You want the complete athlete experience — strength, speed, jumps, Olympic lifts, and conditioning all in one program. You can commit to 6 days per week. You want both coaches' methodology combined.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- UNIFIED FRAMEWORK              -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-fw">
+    <div class="sh"><div class="sn">01</div><div><div class="st">UNIFIED <span>FRAMEWORK</span></div><div class="sm">Governing Principles Behind All Three Programs</div></div></div>
+
+    <div class="bq"><span>"As long as you stimulate the organism to a level it has never been stimulated before…</span> results and adaptations will follow." — Joel Smith (cited by Ratelle)</div>
+
+    <div class="tbar">
+      <button class="tbtn active" onclick="tab(this,'fw-p')">Core Principles</button>
+      <button class="tbtn" onclick="tab(this,'fw-sci')">Hypertrophy Science</button>
+      <button class="tbtn" onclick="tab(this,'fw-rpe')">RPE & Intensity</button>
+      <button class="tbtn" onclick="tab(this,'fw-ov')">Progressive Overload</button>
+      <button class="tbtn" onclick="tab(this,'fw-fat')">Fatigue Management</button>
+    </div>
+
+    <div class="tc active" id="fw-p">
+      <h2>The Two Master Goals</h2>
+      <div class="co co-y"><strong>Goal 1:</strong> Improve one's ability to produce high outputs and capacities (peak force, rate of force development, sustained efforts).<br><br><strong>Goal 2:</strong> Expand upon the contexts in which those outputs and capacities can be expressed and demonstrated.</div>
+
+      <h2>Launch 2.0 Priority Pyramid</h2>
+      <p>This order is intentionally inverted from most programs — it's the key philosophical insight:</p>
+      <div class="pyr">
+        <div class="pyrl" style="width:100%;background:var(--kpi-power)">① MAXIMAL EFFORT SPRINTING — Accelerations + Max Velocity</div>
+        <div class="pyrl" style="width:90%;background:var(--kpi-mixed)">② MAXIMAL EFFORT APPROACH JUMPS — Variety of Take-offs</div>
+        <div class="pyrl" style="width:80%;background:var(--kpi-lactate);color:#fff">③ INTENSIVE &amp; EXTENSIVE PLYOMETRICS</div>
+        <div class="pyrl" style="width:70%;background:var(--accent4);color:#fff">④ VARIOUS INTENSIVE JUMPING</div>
+        <div class="pyrl" style="width:60%;background:var(--kpi-strength)">⑤ HEAVY STRENGTH TRAINING</div>
+        <div class="pyrl" style="width:50%;background:var(--kpi-aerobic)">⑥ AEROBIC CONDITIONING</div>
+      </div>
+
+      <h2>6 Core Training Principles</h2>
+      <ul class="fl">
+        <li class="fi"><div class="fn">01</div><div><div class="ftt">High Frequency</div><div class="fd2">The more often you train something, the more efficient you become at it. Shorter, more frequent sessions allow greater effort and reduce residual fatigue compared to infrequent mega-sessions. Micro-dosing works.</div></div></li>
+        <li class="fi"><div class="fn">02</div><div><div class="ftt">Specificity + Variation (Dual Principle)</div><div class="fd2">Specificity means training the actual task (jump if you want to jump better). Variation means regularly changing parameters — ROM, resistance type, unilateral/bilateral, contraction type — because desensitization kills adaptation. The more advanced the athlete, the more variation is needed to keep stimulating progress.</div></div></li>
+        <li class="fi"><div class="fn">03</div><div><div class="ftt">Maximal Intent with Relaxation</div><div class="fd2">Every sprint and jump must be maximal intent — but paradoxically, with relaxation. Tension during maximal efforts slows you down. For lifting: attempt to move the load as fast as possible. The load forces slowness; the intent must be explosive regardless. Two-foot jumpers who try to "muscle" a one-foot jump slow themselves down this way.</div></div></li>
+        <li class="fi"><div class="fn">04</div><div><div class="ftt">Progressive Overload (Non-Linear)</div><div class="fd2">Overload does NOT mean adding weight every session. Overload can mean: a higher hurdle, same load moved faster, slower eccentric, more reps, same weight at lower RPE. Progress is non-linear. Never underdose to artificially "progress" — that's just delayed proper dosing.</div></div></li>
+        <li class="fi"><div class="fn">05</div><div><div class="ftt">Fatigue Affects Explosiveness First</div><div class="fd2">When fatigued, sprint/jump performance declines BEFORE lifting does — you can grind a heavy squat but cannot fake a sprint time. If jump/sprint performance drops while lifting stays fine, REDUCE LIFTING first. The lifting stress spills into explosive output more than vice versa.</div></div></li>
+        <li class="fi"><div class="fn">06</div><div><div class="ftt">Stimulus Over "Power Output"</div><div class="fd2">The concept of "training for power" via trap bar jumps is explicitly rejected. Trap bar jumps are too light to build maximal strength and too slow to build speed — they train neither end of the force-velocity curve. Lift heavy (force), sprint (velocity). Power in the middle handles itself.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="tc" id="fw-sci">
+      <h2>Mechanisms of Muscle Growth</h2>
+      <div class="cgrid">
+        <div class="ccard"><div class="ci">⚙️</div><div class="ct">Mechanical Tension</div><div class="cb">The PRIMARY driver of hypertrophy and strength. Created by high force + muscle stretch. Practically: lift heavy weights and attempt to move them fast. The load slows you down, creating slow contraction + high motor unit recruitment = maximum mechanical tension.</div></div>
+        <div class="ccard"><div class="ci">🧠</div><div class="ct">Motor Unit Recruitment</div><div class="cb">High threshold motor units must be recruited for effective hypertrophy (Henneman's size principle — recruited small to large). Central fatigue reduces recruitment. This is why 3+ min rest periods are superior — they allow the CNS to recover and maintain high-threshold recruitment on subsequent sets.</div></div>
+        <div class="ccard"><div class="ci">📏</div><div class="ct">Range of Motion</div><div class="cb">Larger ROM under load increases fiber length to a greater degree. Greater ROM places more stress on passive muscle elements (Titin). Research favors full ROM for hypertrophy. Do NOT sacrifice ROM for heavier weights on main lifts.</div></div>
+        <div class="ccard"><div class="ci">⏱️</div><div class="ct">Velocity of Contraction (Tempo)</div><div class="cb">Slow contractions with HIGH INTENT are best. Don't intentionally move slowly — try to move fast, but the heavy load forces slowness. This combination (slow speed + explosive intent) = maximum motor unit recruitment + mechanical tension.</div></div>
+        <div class="ccard"><div class="ci">💥</div><div class="ct">Peripheral vs Central Fatigue</div><div class="cb"><strong>Peripheral:</strong> Muscle itself weakens — CNS compensates by increasing motor unit recruitment. This slow + high recruitment combo is ideal for hypertrophy. <strong>Central:</strong> CNS can't activate muscles fully. Kills motor unit recruitment. Short rest intervals increase central fatigue — avoid them for strength/hypertrophy.</div></div>
+        <div class="ccard"><div class="ci">🔬</div><div class="ct">Metabolic Stress &amp; Tissue Damage</div><div class="cb">Secondary (not primary) mechanisms. Metabolic stress from moderate rest periods adds to hypertrophy but isn't the primary driver. Excessive tissue damage reduces net MPS gains — it shifts resources from building new fibers to repairing old ones. Train hard but not destructively.</div></div>
+      </div>
+      <div class="co co-b"><strong>Hormonal Note:</strong> While IGF-1, testosterone, and GH support adaptation, chasing hormonal responses via short rest periods is counterproductive. Research shows hormonal differences from short vs. long rest disappear by week 10. Focus on the training stimulus, not the hormonal response.</div>
+    </div>
+
+    <div class="tc" id="fw-rpe">
+      <h2>RPE Scale — How Ratelle &amp; McConnell Use It</h2>
+      <p>RPE is not used like a powerlifter uses it (RPE 8 ≠ exactly 2 reps in reserve). It describes the <em>overall difficulty of the set</em>.</p>
+      <div class="rpe-scale">
+        <div class="rpe-b" style="background:rgba(78,205,196,.2)"><div class="rpe-n" style="color:var(--accent3)">1</div><div class="rpe-l" style="color:var(--accent3)">WARMUP</div></div>
+        <div class="rpe-b" style="background:rgba(78,205,196,.25)"><div class="rpe-n" style="color:var(--accent3)">2</div><div class="rpe-l" style="color:var(--accent3)">EASY</div></div>
+        <div class="rpe-b" style="background:rgba(59,130,246,.2)"><div class="rpe-n" style="color:var(--blue)">3</div><div class="rpe-l" style="color:var(--blue)">LIGHT</div></div>
+        <div class="rpe-b" style="background:rgba(59,130,246,.25)"><div class="rpe-n" style="color:var(--blue)">4</div><div class="rpe-l" style="color:var(--blue)">MODER.</div></div>
+        <div class="rpe-b" style="background:rgba(34,197,94,.2)"><div class="rpe-n" style="color:var(--green)">5</div><div class="rpe-l" style="color:var(--green)">MEDIUM</div></div>
+        <div class="rpe-b" style="background:rgba(232,197,71,.2)"><div class="rpe-n" style="color:var(--accent)">6</div><div class="rpe-l" style="color:var(--accent)">WORK</div></div>
+        <div class="rpe-b" style="background:rgba(232,197,71,.3)"><div class="rpe-n" style="color:var(--accent)">7</div><div class="rpe-l" style="color:var(--accent)">HARD</div></div>
+        <div class="rpe-b" style="background:rgba(249,115,22,.3)"><div class="rpe-n" style="color:var(--orange)">8</div><div class="rpe-l" style="color:var(--orange)">V.HARD</div></div>
+        <div class="rpe-b" style="background:rgba(249,115,22,.4)"><div class="rpe-n" style="color:var(--orange)">9</div><div class="rpe-l" style="color:var(--orange)">NEAR MAX</div></div>
+        <div class="rpe-b" style="background:rgba(239,68,68,.4)"><div class="rpe-n" style="color:var(--red)">10</div><div class="rpe-l" style="color:var(--red)">FAILURE</div></div>
+      </div>
+      <div class="co co-y"><strong>McConnell's RPE Framing:</strong> Think of it as "how much more weight could I have added and still completed the same number of reps?" If you did 5 reps at 405 lbs and feel you could have done 5 at 415, that's RPE 9. Every 5 lbs above that reduces RPE by 1. This is more practical than treating RPE as strict RIR.</div>
+      <h3>RIR (Reps in Reserve)</h3>
+      <p>Used for higher-rep accessory work. "RIR 2-3 on a set of 15" means you could have done 2-3 more reps after completing rep 15. More intuitive at higher rep ranges.</p>
+      <h3>Percentages — Use as a Guide, Not Gospel</h3>
+      <p>Your strength can fluctuate ±20% day-to-day (sleep, hydration, fatigue). Use percentages as a starting point, then adjust by feel using RPE. As you get stronger mid-program, your 1RM shifts — percentages become less reliable. RPE is always primary.</p>
+    </div>
+
+    <div class="tc" id="fw-ov">
+      <h2>Progressive Overload — The Full Picture</h2>
+      <div class="co co-g"><strong>The Key Insight:</strong> Get stronger first, THEN lift heavier — not the other way around. Adding load before you're genuinely stronger just accumulates fatigue unnecessarily.</div>
+      <h3>Ways to Progressively Overload (Beyond Adding Weight)</h3>
+      <ul>
+        <li>Moving the same load <strong>faster</strong> than the previous session</li>
+        <li><strong>Slower eccentric</strong> with the same load</li>
+        <li><strong>More reps</strong> with the same load at same RPE</li>
+        <li>Same load at a <strong>lower RPE</strong> (genuine improvement in efficiency)</li>
+        <li>A <strong>higher hurdle</strong> to jump over</li>
+        <li>Greater <strong>range of motion</strong> through the same exercise</li>
+        <li><strong>Novel stimulus</strong> — accommodating resistance, different stance, unilateral variation</li>
+      </ul>
+      <div class="co co-y"><strong>The Under-Dosing Trap:</strong> Starting too light to "progressively overload" week to week (135→145→155 when you were capable of 155 from day one) is not real progress — it's just delayed proper dosing. Use challenging loads from session one and let true adaptation guide future loads.</div>
+    </div>
+
+    <div class="tc" id="fw-fat">
+      <h2>Fatigue Management</h2>
+      <h3>The Golden Rule: Explosiveness Degrades First</h3>
+      <p>Lift performance can be maintained through accumulated fatigue — you can grind a heavy squat even when tired. But you cannot fake a sprint time or a vertical jump height. This is the most important fatigue signal to monitor.</p>
+      <div class="cgrid">
+        <div class="ccard" style="border-color:rgba(239,68,68,.3)"><div class="ct">🚨 Signal: Sprint/Jump Performance Drops</div><div class="cb">→ REDUCE LIFTING first, even if lifting still feels good.<br>→ Keep 1-2 exercises, 1-2 working sets, no grinders — for 3-5 days.<br>→ Lifting fatigue spills into explosive work more than vice versa.</div></div>
+        <div class="ccard" style="border-color:rgba(34,197,94,.3)"><div class="ct">✅ Recovery Protocol</div><div class="cb">→ 3-5 days of reduced lifting (1-2 exercises, 1-2 sets, no grinders).<br>→ Steady state aerobic work at low intensity (restorative).<br>→ Use Cleans as your squats during this period — sufficient stimulus, far less fatigue.</div></div>
+        <div class="ccard" style="border-color:rgba(232,197,71,.3)"><div class="ct">🔄 HOSS+UNIT Deload Protocol</div><div class="cb">→ After Week 3 of any phase, if needed.<br>→ Loads: ~65% of 1RM or heaviest lifted that phase.<br>→ Sets: ~70% of normal volume.<br>→ Maintain frequency and exercises — just reduce load and volume.</div></div>
+      </div>
+      <h3>Rest Periods</h3>
+      <div class="co co-b"><strong>Strength Training:</strong> Full rest = 2-5 minutes. Longer rest is almost always better for strength and hypertrophy. Short rest increases central fatigue and reduces quality of subsequent sets.<br><br><strong>Sprints &amp; Jumps:</strong> Full recovery between sets (walk back = rest). Quality &gt; quantity. One poor-quality sprint is worse than two fewer perfect sprints.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- KPI REFERENCE                  -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-kpi">
+    <div class="sh"><div class="sn">02</div><div><div class="st">KPI REFERENCE <span>GUIDE</span></div><div class="sm">Stimulus · Strategy · Energy Systems · Metrics</div></div></div>
+
+    <h2>KPI Color Legend</h2>
+    <div class="kpi-legend">
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-power)"></div><span class="kpi kPOWER">⚡ POWER</span></div>
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-vo2)"></div><span class="kpi kVO2">💨 VO₂MAX</span></div>
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-lactate)"></div><span class="kpi kLT">🔴 LACTATE TH.</span></div>
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-mixed)"></div><span class="kpi kMIXED">🔄 MIXED/HYPER</span></div>
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-strength)"></div><span class="kpi kSTR">🏋 MAX STRENGTH</span></div>
+      <div class="kpi-item"><div class="kpi-dot" style="background:var(--kpi-aerobic)"></div><span class="kpi kAER">🌊 AEROBIC</span></div>
+    </div>
+
+    <h2>Energy System Overview</h2>
+    <div style="padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);margin:16px 0">
+      <div class="ebar"><div class="elbl">ATP-PC (0–10 sec)</div><div class="etrk"><div class="efll" style="width:100%;background:var(--kpi-power)"></div></div><div class="eval">Sprints, Jumps, Oly Lifts</div></div>
+      <div class="ebar"><div class="elbl">Anaerobic Glycolysis (10–90 sec)</div><div class="etrk"><div class="efll" style="width:75%;background:var(--kpi-lactate)"></div></div><div class="eval">Lactate Work</div></div>
+      <div class="ebar"><div class="elbl">Aerobic Glycolysis (2–10 min)</div><div class="etrk"><div class="efll" style="width:60%;background:var(--kpi-vo2)"></div></div><div class="eval">Tempo Runs, Intervals</div></div>
+      <div class="ebar"><div class="elbl">Oxidative (10+ min)</div><div class="etrk"><div class="efll" style="width:50%;background:var(--kpi-aerobic)"></div></div><div class="eval">Steady State</div></div>
+    </div>
+
+    <h2>Session Type KPI Profiles</h2>
+    <div style="overflow-x:auto">
+      <table class="xt" style="margin-top:12px">
+        <thead><tr><th>Session Type</th><th>Stimulus</th><th>Energy System</th><th>Intensity</th><th>Rest Protocol</th><th>Recovery Cost</th></tr></thead>
+        <tbody>
+          <tr><td class="xn">Max Sprints (10-25 yds)</td><td><span class="kpi kPOWER">⚡ POWER</span></td><td>ATP-PC</td><td class="xi">Maximal</td><td class="xrest">Full (walk back)</td><td>⚡⚡⚡⚡</td></tr>
+          <tr><td class="xn">Approach Jumps</td><td><span class="kpi kPOWER">⚡ POWER</span></td><td>ATP-PC</td><td class="xi">Maximal</td><td class="xrest">As needed/Full</td><td>⚡⚡⚡⚡</td></tr>
+          <tr><td class="xn">Olympic Lifts</td><td><span class="kpi kPOWER">⚡ POWER</span> <span class="kpi kSTR">🏋 STR</span></td><td>ATP-PC</td><td class="xi">RPE 7–10</td><td class="xrest">Full (2-3 min)</td><td>⚡⚡⚡</td></tr>
+          <tr><td class="xn">Heavy Compound Lifts</td><td><span class="kpi kSTR">🏋 MAX STR</span></td><td>ATP-PC/Alactic</td><td class="xi">RPE 7–10</td><td class="xrest">Full (3-5 min)</td><td>⚡⚡⚡</td></tr>
+          <tr><td class="xn">Back-off Sets / Hypertrophy</td><td><span class="kpi kMIXED">🔄 MIXED</span></td><td>Alactic/Glycolytic</td><td class="xi">RPE 6–8</td><td class="xrest">Full (2-3 min)</td><td>⚡⚡</td></tr>
+          <tr><td class="xn">Extensive Plyometrics</td><td><span class="kpi kPOWER">⚡ POWER</span></td><td>ATP-PC</td><td class="xi">Sub-max</td><td class="xrest">Incomplete (30-60s)</td><td>⚡⚡</td></tr>
+          <tr><td class="xn">Tempo Runs (65-75% speed)</td><td><span class="kpi kVO2">💨 VO₂MAX</span></td><td>Aerobic/VO₂</td><td class="xi">65-75% max speed</td><td class="xrest">30-45 sec/rep, 1-2 min/set</td><td>⚡</td></tr>
+          <tr><td class="xn">Lactate Intervals (Bike)</td><td><span class="kpi kLT">🔴 LACTATE TH.</span></td><td>Glycolytic</td><td class="xi">Near max 20-45 sec</td><td class="xrest">1:3 to 1:6 work:rest</td><td>⚡⚡</td></tr>
+          <tr><td class="xn">Steady State Aerobic</td><td><span class="kpi kAER">🌊 AEROBIC</span></td><td>Oxidative</td><td class="xi">Borg 9-13 / Zone 2</td><td class="xrest">Continuous 20-45 min</td><td>⚡ (Restorative)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- THE HOSS PROJECT               -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-hoss">
+    <div class="sh"><div class="sn">03</div><div><div class="st">THE <span>HOSS PROJECT</span></div><div class="sm">Will Ratelle · 10-Week Strength &amp; Hypertrophy</div></div></div>
+
+    <div class="ovg">
+      <div class="ovc"><div class="ovn">10</div><div class="ovu">Weeks</div><div class="ovl">5 Phases</div></div>
+      <div class="ovc"><div class="ovn">4</div><div class="ovu">Days/Week</div><div class="ovl">Upper / Lower Split</div></div>
+      <div class="ovc"><div class="ovn">45–90</div><div class="ovu">Minutes</div><div class="ovl">Per Session</div></div>
+    </div>
+    <div class="co co-y"><strong>Program Bias:</strong> (1) Gaining Strength, (2) Gaining Muscle Mass. Athletic qualities are maintained but are not the primary focus. For sprint/jump priority, see Launch 2.0.</div>
+
+    <h2>Structure</h2>
+    <ul>
+      <li><strong>Phase 1 (Weeks 1–2):</strong> 3-day full body split (Mon/Wed/Fri). Introduction to all methods.</li>
+      <li><strong>Phases 2–5:</strong> 4-day upper/lower split (Mon/Tue/Thu/Fri). Escalating intensity each phase.</li>
+      <li><strong>Jumps &amp; Sprints:</strong> Woven into every phase — usually to start each session before lifting.</li>
+      <li><strong>Phase 5 (Week 10):</strong> Peak week — 1RM testing on Back Squat, Bench Press, and Deadlift.</li>
+    </ul>
+
+    <!-- PHASE 1 -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 1 — Foundation</div>
+        <div class="pw">WEEKS 1–2 · FULL BODY · 3 DAYS/WEEK</div>
+        <span class="pchev open">▼</span>
+      </div>
+      <div class="pb">
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 1</div><div class="dn">Full Body — Horizontal Jump + Front Squat + Bench</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span><span class="kpi kMIXED">MIXED</span></div>
+            <span class="dchev open">▶</span>
+          </div>
+          <div class="db">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Single Leg Horizontal Jump</td><td class="xs">3–5</td><td class="xr">5e</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Broad jump, heiden, seated broad etc.</td></tr>
+              <tr><td class="xn">Double Leg Horizontal Jump</td><td class="xs">3–5</td><td class="xr">3–5</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Broad jump, seated broad, triple broad etc.</td></tr>
+              <tr><td class="xn">Front Squat</td><td class="xs">3</td><td class="xr">6 / 8 / 10</td><td class="xi">RPE 8 each set<br><small>77-79% / 73-76% / 70-72%</small></td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Good depth each rep. <a href="https://www.youtube.com/watch?v=XcxTp65mlZ0" target="_blank">ROM video</a></td></tr>
+              <tr><td class="xn">Bench Press</td><td class="xs">3</td><td class="xr">10 / 8 / 6</td><td class="xi">RPE 8 each set<br><small>70-72% / 73-76% / 77-79%</small></td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Reverse pyramid — descending reps, ascending load</td></tr>
+              <tr><td class="xn">RDL</td><td class="xs">3</td><td class="xr">6</td><td class="xi">RPE 8</td><td class="xtempo">3s Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Slow eccentric for max hamstring stretch and tension</td></tr>
+              <tr><td class="xn">Pull Up</td><td class="xs">3</td><td class="xr">10</td><td class="xi">RPE 8–9</td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Full ROM, dead hang at bottom. Alt: assisted or eccentric only</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 2</div><div class="dn">Full Body — Resisted Sprint + Deadlift + OHP</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div>
+            <span class="dchev open">▶</span>
+          </div>
+          <div class="db">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Resisted Sprints</td><td class="xs">1</td><td class="xr">6–8</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> 10-15 yd. Light resistance (prowler/sled/hill) — shouldn't significantly reduce sprint mechanics</td></tr>
+              <tr><td class="xn">Deadlift</td><td class="xs">3</td><td class="xr">6 / 8 / 10</td><td class="xi">RPE 7–8<br><small>77-79% / 73-76% / 70-72%</small></td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Alt: Trap bar deadlift</td></tr>
+              <tr><td class="xn">Barbell OH Press</td><td class="xs">3</td><td class="xr">6 / 8 / 10</td><td class="xi">RPE 7–8</td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Bulgarian Split Squat</td><td class="xs">2</td><td class="xr">6</td><td class="xi">RPE 6–7</td><td class="xtempo">3s Ecc, 1s Iso</td><td class="xrest">2-3 min</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> DBs, feel stretch in quads/hip flexors</td></tr>
+              <tr><td class="xn">Deficit Push Up</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7</td><td class="xtempo">2s Iso at bottom</td><td class="xrest">2-3 min</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Add load, feel stretch in pecs</td></tr>
+              <tr><td class="xn">Bent Over Rear Delt Fly (Myo-reps)</td><td class="xs">1</td><td class="xr">15 + 5 sets of 5</td><td class="xi"><a href="https://www.youtube.com/watch?v=zbDzae9_F3U" target="_blank">Myo-reps</a></td><td class="xtempo">Normal</td><td class="xrest">15-30s btw</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Single arm on bench. Pick weight for 4-6 back-off sets of 5.</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 3</div><div class="dn">Full Body — Vertical Jump + Back Squat + Incline + Nordic</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div>
+            <span class="dchev open">▶</span>
+          </div>
+          <div class="db">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Single Leg Vertical Jump</td><td class="xs">3–5</td><td class="xr">3e</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Box jump, hurdle jump, step-up jump etc.</td></tr>
+              <tr><td class="xn">Double Leg Vertical Jump</td><td class="xs">3–5</td><td class="xr">3–5</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Box jump, hurdle jump, seated box jump etc.</td></tr>
+              <tr><td class="xn">Back Squat</td><td class="xs">4</td><td class="xr">6</td><td class="xi">RPE 7–8<br><small>70-79%</small></td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Controlled reps, good depth every rep</td></tr>
+              <tr><td class="xn">Incline Bench Press</td><td class="xs">4</td><td class="xr">6</td><td class="xi">RPE 7–8<br><small>70-79%</small></td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Controlled reps</td></tr>
+              <tr><td class="xn">Nordic Hamstring Curl</td><td class="xs">3–4</td><td class="xr">5</td><td class="xi">Supramaximal</td><td class="xtempo">Slow Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Eccentric-only. Add load if able. Alt: GHR</td></tr>
+              <tr><td class="xn">DB Row (Rest-Pause)</td><td class="xs">3–4</td><td class="xr">10-12 + 3-5</td><td class="xi">Near Max</td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> <a href="https://www.youtube.com/watch?v=zbDzae9_F3U" target="_blank">Rest-pause</a>: 10-12 reps → 15-30s rest → 3-5 more reps</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 2 — Development</div>
+        <div class="pw">WEEKS 3–5 · UPPER/LOWER · 4 DAYS/WEEK</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 1</div><div class="dn">Upper — Consecutive Hurdle Jumps + Incline Bench (Slow Ecc) + Pull Ups</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Single Effort Horizontal Jumps</td><td class="xs">3–5</td><td class="xr">5</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Consecutive Hurdle Jumps</td><td class="xs">3–5</td><td class="xr">5–8</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Mini timing hop between hurdles. Alt: tuck jump, depth jump onto box/hurdle</td></tr>
+              <tr><td class="xn">Incline Bench Press</td><td class="xs">4–5</td><td class="xr">3</td><td class="xi">RPE 8–9<br><small>75-80% of flat bench 1RM</small></td><td class="xtempo">4-6s Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Pull Ups</td><td class="xs">4–5</td><td class="xr">5</td><td class="xi">RPE 8–9</td><td class="xtempo">4s Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Add load if possible, dead hang each rep</td></tr>
+              <tr><td class="xn">Dips</td><td class="xs">3–5</td><td class="xr">6–8</td><td class="xi">Challenging</td><td class="xtempo">4s Eccentric</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Add load, full stretch at bottom</td></tr>
+              <tr><td class="xn">Inverted Row</td><td class="xs">3–5</td><td class="xr">8–10</td><td class="xi">Challenging</td><td class="xtempo">4s Eccentric</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Chest to bar at top</td></tr>
+              <tr><td class="xn">Barbell Curl (Myo-reps)</td><td class="xs">1</td><td class="xr">15 + sets of 5</td><td class="xi">Myo-reps</td><td class="xtempo">Normal</td><td class="xrest">15-30s</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 2</div><div class="dn">Lower — Loaded SL Vertical Jump + Back Squat (Slow Ecc)</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Loaded Single Leg Vertical Jumps</td><td class="xs">3–5</td><td class="xr">3–5</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> DBs, barbell, vest, med ball etc.</td></tr>
+              <tr><td class="xn">Back Squat</td><td class="xs">4–5</td><td class="xr">3</td><td class="xi">RPE 8–9<br><small>78-83%</small></td><td class="xtempo">4-6s Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Deficit Split Squat</td><td class="xs">3–4</td><td class="xr">5</td><td class="xi">RPE 7–8</td><td class="xtempo">3s Ecc, 2s Iso</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+              <tr><td class="xn">Nordic Hamstring Curl</td><td class="xs">3–4</td><td class="xr">5</td><td class="xi">Heavy</td><td class="xtempo">Slow Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Add load or complete concentric if able</td></tr>
+              <tr><td class="xn">Seated Calf Raise</td><td class="xs">2–3</td><td class="xr">15–20</td><td class="xi">RIR 2–3</td><td class="xtempo">Normal</td><td class="xrest">Incomplete</td><td class="xnote">Elevated forefoot, big ROM</td></tr>
+              <tr><td class="xn">KB Swing</td><td class="xs">2–3</td><td class="xr">15–20</td><td class="xi">Heavy KB</td><td class="xtempo">Explosive</td><td class="xrest">Incomplete</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Alt: cable pull-through or band</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 3</div><div class="dn">Upper — Sprints + Bench Back-off + Chest Supported Row</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Sprints</td><td class="xs">1</td><td class="xr">8–10</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> 15-20 yd sprints</td></tr>
+              <tr><td class="xn">Bench Press</td><td class="xs">3</td><td class="xr">6 / 10 / 10</td><td class="xi">RPE 8-9 top set (~83-85%)<br>RPE 6-8 back-off (~80-85% of top)</td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> 6RM with some left in tank → 2 back-off sets of 10</td></tr>
+              <tr><td class="xn">Chest Supported Row</td><td class="xs">3–4</td><td class="xr">6–8</td><td class="xi">RPE 8–9</td><td class="xtempo">2s pause at top</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Full stretch each rep, elevate bench if needed</td></tr>
+              <tr><td class="xn">Deficit Push Up</td><td class="xs">3–4</td><td class="xr">6–8</td><td class="xi">RPE 7–8</td><td class="xtempo">Slow Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Full stretch at bottom, add load</td></tr>
+              <tr><td class="xn">Barbell Curl (Myo-reps)</td><td class="xs">1</td><td class="xr">15 + sets of 5</td><td class="xi">Myo-reps</td><td class="xtempo">Normal</td><td class="xrest">15-30s</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+              <tr><td class="xn">Triceps Extension (Myo-reps)</td><td class="xs">1</td><td class="xr">15 + sets of 5</td><td class="xi">Myo-reps</td><td class="xtempo">Normal</td><td class="xrest">15-30s</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Cable if available</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 3 (cont.)</div><div class="dn">Note: Phase 2 Day 3 also includes Single Arm OH Press + Isometrics</div>
+            <div class="dk"><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <div style="padding:16px">
+              <div class="co co-y"><strong>Hoss Project Phase 2 Day 3 also includes (after accessory work):</strong> Single Arm OH Press in lunge position (4×8+3 rest-pause, RPE 8-9) — press with arm opposite to the knee on the ground; Pull Up Dead Hang (1-2 sets × 1-2 min isometric, add load if 2 min is easy); Deficit Push Up Isometric (1-2 sets × 1-2 min, at bottom position, add load if 2 min is easy). These are isometric holds for connective tissue health and motor unit recruitment.</div>
+            </div>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 4</div><div class="dn">Lower — Loaded Jumps + Deadlift Back-off + Split Squat</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Tempo</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Loaded Jumps</td><td class="xs">4–6</td><td class="xr">3–5</td><td class="xi">Maximal</td><td class="xtempo">Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Choice of jump type</td></tr>
+              <tr><td class="xn">Deadlift</td><td class="xs">3</td><td class="xr">4-6 / 8-10</td><td class="xi">RPE 8-9 top (~83-89%)<br>RPE 6-8 back-off (~80-85% of top)</td><td class="xtempo">Normal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Alt: Trap bar deadlift or RDL</td></tr>
+              <tr><td class="xn">Bulgarian Split Squat</td><td class="xs">2–4</td><td class="xr">3</td><td class="xi">RPE 7–8</td><td class="xtempo">4-6s Eccentric</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+              <tr><td class="xn">Leg Curl (Rest-Pause)</td><td class="xs">2–3</td><td class="xr">10 + 3-5</td><td class="xi">Challenging</td><td class="xtempo">Normal</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Alt: machine, band, GHR</td></tr>
+              <tr><td class="xn">Isometric Lunge</td><td class="xs">1–2</td><td class="xr">30-45s</td><td class="xi">Heavy</td><td class="xtempo">Isometric</td><td class="xrest">As needed</td><td class="xnote">Front heel elevated. Near failure. Alt: deficit</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASES 3-5 -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASES 3–5 — Intensification &amp; Peak</div>
+        <div class="pw">WEEKS 6–10 · PROGRESSIVE RAMP TO 1RM</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div style="padding:20px">
+          <div class="co co-b"><strong>Phase 3 (Weeks 6–7):</strong> Top sets hit RPE 8-9 at 83-93%. Primary lifts: 3RM and 5RM top sets → back-off sets at 80-88%. Sprints: contrast method introduced (resisted + unresisted alternating). Approach jumps (10-15 min free session) appear. Upper day variation: bench/back squat from pins, landmine rows, single arm OHP in lunge position. Isometrics: dip hold, deficit push up isometric.</div>
+          <div class="co co-b" style="margin-top:12px"><strong>Phase 4 (Weeks 8–9):</strong> Top sets 88-93%. Free jump sessions 10-15 min (maximal for height/distance). Top speed sprints (10-20 yd build + 10-15 yd top speed). Contrast sprints continue. DB/KB floor press added. Pin bench from bottom position (dead-stop press).</div>
+          <div class="co co-r" style="margin-top:12px"><strong>Phase 5 (Week 10 — PEAK):</strong> 1RM tests on Bench Press, Back Squat, and Deadlift. After 1RM, drop to 80-85% for 2×5 back-off sets. Jumps remain free/maximal sessions. This is the culminating week — come in rested. The 1RM establishes a new baseline for future programming.</div>
+          <h3>Loading Arc Summary (Main Lifts)</h3>
+          <div style="overflow-x:auto">
+            <table class="xt">
+              <thead><tr><th>Phase</th><th>Weeks</th><th>Top Set Reps</th><th>Load</th><th>Top RPE</th><th>Back-off RPE</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1–2</td><td class="xr">6, 8, 10</td><td class="xi">70–79%</td><td>8</td><td>—</td></tr>
+                <tr><td>2</td><td>3–5</td><td class="xr">3–6 top / 8–10 back</td><td class="xi">78–89% top</td><td>8–9</td><td>6–8</td></tr>
+                <tr><td>3</td><td>6–7</td><td class="xr">3–5 top / 8 back</td><td class="xi">83–93% top</td><td>8–9</td><td>6–8</td></tr>
+                <tr><td>4</td><td>8–9</td><td class="xr">3 top / 6–8 back</td><td class="xi">88–93% top</td><td>9ish</td><td>6–8</td></tr>
+                <tr><td>5</td><td>10</td><td class="xr">1RM → 5, 5</td><td class="xi">100% → 80–85%</td><td>10</td><td>6–8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="co co-y" style="margin-top:24px"><strong>Exercise Selection Freedom:</strong> No exercise is mandatory. Replace any exercise with one that provides a similar stimulus. The exercise library at the end of the Hoss Project PDF lists full options for every movement category (push, pull, squat, hinge, horizontal/vertical jumps, sprints). <a href="https://www.youtube.com/watch?v=ahTimv-ZdPI" target="_blank" style="color:var(--accent)">▶ Warm-up guide</a> · <a href="https://www.youtube.com/watch?v=1XJhy1on8YI" target="_blank" style="color:var(--accent)">▶ Volume &amp; RPE guide</a> · <a href="https://www.youtube.com/watch?v=LLMBTqupuds" target="_blank" style="color:var(--accent)">▶ Conditioning guide</a></div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- LAUNCH 2.0                     -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-launch">
+    <div class="sh"><div class="sn">04</div><div><div class="st">LAUNCH <span>2.0</span></div><div class="sm">Will Ratelle · Advanced Athletic Performance Program</div></div></div>
+
+    <div class="ovg">
+      <div class="ovc"><div class="ovn">4</div><div class="ovu">Phases</div><div class="ovl">2-4 weeks each</div></div>
+      <div class="ovc"><div class="ovn">7</div><div class="ovu">Sessions/Phase</div><div class="ovl">You set the split</div></div>
+      <div class="ovc"><div class="ovn">0</div><div class="ovu">Filler Exercises</div><div class="ovl">Every set matters</div></div>
+    </div>
+
+    <div class="bq"><span>"Speed builds strength for athletic tasks just as much</span> or even more than strength builds speed." — Will Ratelle</div>
+    <div class="co co-r"><strong>Core Distinction:</strong> Sprinting #1, Jumping #2, Lifting #5. The weight room's job is to SUPPORT explosive output. If sprint/jump performance drops, reduce lifting first, not the speed work. This is non-negotiable.</div>
+
+    <h2>Program Structure (Per Phase)</h2>
+    <ul>
+      <li><strong>2 Sprint/Plyo days</strong> — sprints + jumps/bounds + conditioning finish</li>
+      <li><strong>1 Pure Plyometrics day</strong> — extensive plyos without sprints</li>
+      <li><strong>2 Upper body strength days</strong></li>
+      <li><strong>2 Lower body strength days</strong></li>
+    </ul>
+    <p>Combine or separate sessions as your schedule allows. No rigid weekly template — autoregulate. Stay on each phase as long as you're making progress; move on when stalled or overly fatigued.</p>
+
+    <!-- PHASE 1 LAUNCH -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 1 — Base Building</div>
+        <div class="pw">2–4 WEEKS · FOUNDATION</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">SP/PL 1</div><div class="dn">Sprint + Broad Jump + Power Skips + 1.5mi Easy Run</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kAER">AEROBIC</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Reps/Dist</th><th>Intensity</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">800m Run (Warm-up)</td><td class="xr">800m</td><td class="xi">Moderate</td><td class="xrest">—</td><td class="xnote">This IS the warm-up. Gradually increase intensity out of it</td></tr>
+              <tr><td class="xn">Build Up Sprints</td><td class="xr">30-40 yds</td><td class="xi">80-97%</td><td class="xrest">Walk back</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Gradually gain speed, near full speed last 5-10 yds</td></tr>
+              <tr><td class="xn">Consecutive Broad Jumps</td><td class="xr">15 yds</td><td class="xi">Maximal</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Cover 15 yds in fewest jumps possible</td></tr>
+              <tr><td class="xn">Power Skips</td><td class="xr">30 yds</td><td class="xi">Maximal</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Height AND distance. Fewest skips. Don't sacrifice fluidity for power.</td></tr>
+              <tr><td class="xn">10-15 Yard Sprints</td><td class="xr">8–12 reps</td><td class="xi">Maximal</td><td class="xrest">Near full / Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Time if possible. Race an opponent if possible. Mix up starting positions.</td></tr>
+              <tr><td class="xn">1.5 Mile Run (Finish)</td><td class="xr">1.5 miles</td><td class="xi">60-70% HR Max</td><td class="xrest">—</td><td class="xnote"><span class="kpi kAER">AEROBIC</span> Easy. Restorative, not a workout.</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">PL 2</div><div class="dn">Extensive Plyometrics — Hops, Lunge Jumps, Hurdle Sequences</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets/Time</th><th>Intensity</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">800m Run (Warm-up)</td><td class="xr">800m</td><td class="xi">Moderate</td><td class="xrest">—</td><td class="xnote">Warm-up</td></tr>
+              <tr><td class="xn">1 &amp; 2 Foot Hops</td><td class="xr">1 each × 15-20 yds</td><td class="xi">Extensive</td><td class="xrest">Incomplete</td><td class="xnote"><span class="kpi kPOWER">POWER</span> L/R single leg + double leg. Forward, lateral, medial, backward.</td></tr>
+              <tr><td class="xn">Lunge Jumps</td><td class="xr">10 min</td><td class="xi">Near Max</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Sets of 3-10 reps. Stationary, moving, various patterns.</td></tr>
+              <tr><td class="xn">Ascending Consecutive Hurdle Jumps</td><td class="xr">4-8 reps / 10 min</td><td class="xi">Near Max/Max</td><td class="xrest">Near full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Final hurdle is highest. Mini timing hop between each hurdle.</td></tr>
+              <tr><td class="xn">Lateral Consecutive Hurdle Jumps</td><td class="xr">4-8 reps / 10 min</td><td class="xi">Near Max/Max</td><td class="xrest">Near full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Side to side over one hurdle.</td></tr>
+              <tr><td class="xn">Zig Zag Cone Hops</td><td class="xr">3–5 sets × 6-12 cones</td><td class="xi">Extensive</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Goal: limited ground contact time per hop.</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">SP/PL 3</div><div class="dn">Bounding + Flying 10s + Tempo Run Finish</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kVO2">VO₂MAX</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Reps/Dist</th><th>Intensity</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">800m Run (Warm-up)</td><td class="xr">800m</td><td class="xi">Moderate</td><td class="xrest">—</td><td class="xnote">Warm-up</td></tr>
+              <tr><td class="xn">Build Up Sprints</td><td class="xr">30-40 yds</td><td class="xi">80-97%</td><td class="xrest">Walk back</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Alternate Bounding</td><td class="xr">30 yds</td><td class="xi">Maximal</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Cover 30 yds in fewest bounds. Height AND distance. Don't sacrifice fluidity.</td></tr>
+              <tr><td class="xn">Single Leg Bounds for Height</td><td class="xr">10-15 yds</td><td class="xi">Near Max</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> 6-7 bounds over the distance. Don't sacrifice power for fluidity.</td></tr>
+              <tr><td class="xn">10-20 Yard Sprints</td><td class="xr">3–4 reps</td><td class="xi">Maximal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Flying 10 (10-15 yd build)</td><td class="xr">4–6 reps</td><td class="xi">Maximal</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Build quickly to top speed, hold top speed for 10 yds</td></tr>
+              <tr><td class="xn">Tempo Runs (Finish)</td><td class="xr">10-16 reps × 75-100 yds</td><td class="xi">65-75% max speed</td><td class="xrest">30-45s rep / 1-2 min set</td><td class="xnote"><span class="kpi kVO2">VO₂MAX</span> Stay aerobic throughout. Total ~15-20 min. <a href="https://www.youtube.com/watch?v=TpmzpMui9do" target="_blank" style="color:var(--accent)">▶ Video</a></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">STR 1</div><div class="dn">Upper — Power Clean + Hang Clean + Bench + Pull Up + Push Up</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kMIXED">MIXED</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Power Clean + Hang Clean</td><td class="xs">2–3</td><td class="xr">2 + 2</td><td class="xi">70-77%</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> 2 power cleans → 2 hang cleans. Alt: Knee Jump to Feet + Jump</td></tr>
+              <tr><td class="xn">Bench Press</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7–8 (~70%)</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Take warm-up sets to dial in weight</td></tr>
+              <tr><td class="xn">Pull Up</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7–8</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Full dead hang each rep. Alt: lat pull down</td></tr>
+              <tr><td class="xn">Push Up</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7–8</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Add load if possible</td></tr>
+              <tr><td class="xn">Weighted Sit Up</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 6–7</td><td class="xrest">As needed</td><td class="xnote">Keep legs straight</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">STR 2</div><div class="dn">Lower — Seated Jumps + Front/Back Squat + RDL + Hip Adduction</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kMIXED">MIXED</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Seated Jumps</td><td class="xs">1</td><td class="xr">12 min</td><td class="xi">Maximal</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Vary goals (height vs distance), vary box height. Alt: CMJ</td></tr>
+              <tr><td class="xn">Front / Back Squat</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7 (~70%)</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Full depth each rep</td></tr>
+              <tr><td class="xn">RDL</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RPE 7</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+              <tr><td class="xn">Side Lying Hip Adduction</td><td class="xs">1</td><td class="xr">10</td><td class="xi">N/A</td><td class="xrest">N/A</td><td class="xnote">Large ROM. Tissue health focus.</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">STR 3</div><div class="dn">Upper — Power Snatch + Hang Snatch + Incline + Dips + Row</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kMIXED">MIXED</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Power Snatch + Hang Snatch</td><td class="xs">2–3</td><td class="xr">2 + 2</td><td class="xi">70-77%</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Incline Bench Press</td><td class="xs">3</td><td class="xr">1 / 5 / 10</td><td class="xi">RPE 6-7s (mildly challenging single → ~80-85% for 5 → ~60-65% for 10)</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Dips</td><td class="xs">2</td><td class="xr">8 / 12</td><td class="xi">RPE 6–7</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+              <tr><td class="xn">Alternating Chest Supported Row</td><td class="xs">2</td><td class="xr">8 / 12</td><td class="xi">RIR 3–4</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Hold top while rowing opposite arm</td></tr>
+              <tr><td class="xn">Standing Side Bend</td><td class="xs">2</td><td class="xr">10</td><td class="xi">RIR 3–4</td><td class="xrest">As needed</td><td class="xnote">Full ROM lateral flexion</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">STR 4</div><div class="dn">Lower — Squatted Plyos + Deadlift + High Box Step Up + Calf</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load/RPE</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Squatted Plyos</td><td class="xs">1</td><td class="xr">12 min</td><td class="xi">N/A</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Jump rhythmically while staying LOW/squatted. Limit full extension each jump. Great warm-up quality. Trains elasticity at deep ranges.</td></tr>
+              <tr><td class="xn">Deadlift</td><td class="xs">3</td><td class="xr">1 / 5 / 10</td><td class="xi">RPE 6-7 (mildly challenging single → ~80-85% for 5 → ~60-65% for 10)</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">High Box Step Up</td><td class="xs">2</td><td class="xr">8 / 12</td><td class="xi">RPE 6–7</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Bar on back preferred. Alt: skater squat, pistol, reverse lunge</td></tr>
+              <tr><td class="xn">Seated Calf Raise</td><td class="xs">2</td><td class="xr">15 / 20</td><td class="xi">RIR 3–4</td><td class="xrest">As needed</td><td class="xnote">Single or double leg</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASES 2-4 LAUNCH SUMMARY -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASES 2–4 — Progressive Intensification</div>
+        <div class="pw">KEY CHANGES PER PHASE</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div style="padding:20px">
+          <div class="co co-b"><strong>Phase 2 (2-4 wks):</strong> Jumps → hurdle+broad combos, triple jump, 90-degree broad jumps, multi-directional hurdle sequences, Heiden jumps (10 min). Sprints → add curvilinear sprints, flying 10 with 20-yd build, float-fly sprints. Strength → tempo work (3-4s eccentric on bench/squat), AMRAP pin squat/bench, Power Clean at 73-81%, Jerk (split/power), pin bench AMRAP. Lower: Nordic with 4-5s eccentric, Hand-Supported SL RDL. <a href="https://www.youtube.com/watch?v=4XSPkaFlgdc" target="_blank" style="color:var(--accent)">▶ Approach jump video</a></div>
+          <div class="co co-b" style="margin-top:12px"><strong>Phase 3 (2-3 wks):</strong> Approach jumps = primary jump work (10-15 min free blocks). Zig-zag broad/bounds. Straight-leg bounding. Flying 10s with 20-30 yd build, 40-60 yd sprints. Strength → Block clean/snatch (73-81%), Plyo pull-ups (12 min), Plyo dips (12 min), BTN jerk, Depth jumps (15-20 reps), Pistol squats. Giant sets (20-25 reps) for OHP and squat. Optional lactate bike intervals.</div>
+          <div class="co co-r" style="margin-top:12px"><strong>Phase 4 (1-2 wks — Peak):</strong> EMOM-style lifting (bench + dips 10-12 min EMOM at 75-80%). Drop &amp; Catch RDL (fast eccentric). Submaximal repeated sprints (80-90% effort, 10-15 reps). Maximum flying 10s with longest builds. Olympic complexes at 75-85% (Jerk/Hang Snatch, Power Clean + Clean). Heavy singles + back-off sets on incline press and deadlift. This phase peaks performance, not volume.</div>
+        </div>
+      </div>
+    </div>
+    <div class="co co-y"><strong>Videos mentioned in Launch 2.0:</strong> <a href="https://www.youtube.com/watch?v=jM30CnPrfgU" target="_blank" style="color:var(--accent)">▶ Novel sprinting 1</a> · <a href="https://www.youtube.com/watch?v=lcqdolv7mHU" target="_blank" style="color:var(--accent)">▶ Novel sprinting 2</a> · <a href="https://www.youtube.com/watch?v=5cJmTWdACnM" target="_blank" style="color:var(--accent)">▶ Progressive overload</a> · <a href="https://www.youtube.com/watch?v=uomvgHRKPmY" target="_blank" style="color:var(--accent)">▶ Autoregulation</a></div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- HOSS+UNIT                      -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-unit">
+    <div class="sh"><div class="sn">05</div><div><div class="st">HOSS<span>+UNIT</span></div><div class="sm">Ratelle × McConnell · 9-Week Full Athlete Program</div></div></div>
+
+    <div class="ovg">
+      <div class="ovc"><div class="ovn">9</div><div class="ovu">Weeks</div><div class="ovl">3 Phases × 3 Weeks</div></div>
+      <div class="ovc"><div class="ovn">6</div><div class="ovu">Days/Week</div><div class="ovl">Incl. aerobic day</div></div>
+      <div class="ovc"><div class="ovn">+1</div><div class="ovu">Optional Deload</div><div class="ovl">After any Week 3</div></div>
+    </div>
+    <div class="co co-y"><strong>Philosophy:</strong> Everyone should train like an athlete. Sprint, jump, Olympic lift, and strength train — all in one. Deload if needed after Week 3: ~65% load, ~70% volume, maintain frequency and exercises.</div>
+
+    <h2>Weekly Template</h2>
+    <ul>
+      <li><strong>Day 1:</strong> Approach Jumps + Sprints + Olympic Snatch variation + Lower Strength (Box/Anderson Squat + Hinge)</li>
+      <li><strong>Day 2:</strong> Upper Strength (Explosive Push-Up + Bench variation + Weighted Pull Ups + DB Muscle Snatch + Biceps)</li>
+      <li><strong>Day 3:</strong> Horizontal Jumps + Fly 10 Sprints + Front Squat + Nordic Hamstring Curl</li>
+      <li><strong>Day 4:</strong> Aerobic Work — Steady State only (Borg RPE 9-13)</li>
+      <li><strong>Day 5:</strong> Upper Strength (Explosive Push-Up + Push Press/Jerk + Row + Weighted Dips + Shoulders)</li>
+      <li><strong>Day 6:</strong> Seated/Depth Jumps + Olympic Clean variation + Back Squat + BB RDL</li>
+    </ul>
+
+    <!-- PHASE 1 UNIT -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 1 — Foundation (Weeks 1–3)</div>
+        <div class="pw">RPE RAMP: W1 RPE 7 → W2 RPE 8-8.5 → W3 RPE 9-10</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 1</div><div class="dn">Approach Jumps + Sprints + Hang Power Snatch + Box Squat + SL RDL</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>W1 / W2 / W3 Load</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Approach Jumps (3-5 step)</td><td class="xs">1</td><td class="xr">20 total</td><td class="xi">BW / Explosive</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span> To box or over hurdle</td></tr>
+              <tr><td class="xn">Sprints</td><td class="xs">2</td><td class="xr">6 total (2×10m, 2×15m, 2×20m)</td><td class="xi">Maximal</td><td class="xrest">60s btw reps / Full btw sets</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Hang Power Snatch</td><td class="xs">3–5</td><td class="xr">4</td><td class="xi">65-70% all weeks</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Alt: Hang Snatch Pull</td></tr>
+              <tr><td class="xn">Box Squat (at parallel) — Top Set</td><td class="xs">1</td><td class="xr">5</td><td class="xi">W1: RPE 7 / W2: RPE 8 / W3: RPE 9</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Box Squat (at parallel) — Back-off</td><td class="xs">4</td><td class="xr">5</td><td class="xi">15-20% less than top set</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Single Leg RDL</td><td class="xs">3–4</td><td class="xr">6–8</td><td class="xi">RPE 7–8 all weeks</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> BB or DB</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 2</div><div class="dn">Upper — Explosive Push Up + CG Bench + Wtd Pull Up + DB Muscle Snatch</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>W1 / W2 / W3 Load</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn"><a href="https://youtu.be/18B0ngz0ZyE" target="_blank">Explosive Push Up onto Box</a></td><td class="xs">4</td><td class="xr">2</td><td class="xi">BW — challenging height</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Close Grip Bench Press</td><td class="xs">4</td><td class="xr">6</td><td class="xi">W1: 70% / W2: 75% / W3: 80%</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Weighted Pull Up</td><td class="xs">4</td><td class="xr">8–10</td><td class="xi">10-15% BW all weeks</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Alt: BW or assisted</td></tr>
+              <tr><td class="xn"><a href="https://youtu.be/UdHyxVa1Kjo" target="_blank">Dual DB Muscle Snatch</a></td><td class="xs">3</td><td class="xr">8–10</td><td class="xi">RPE 7 all weeks</td><td class="xrest">Full</td><td class="xnote">Alt: Cuban Press</td></tr>
+              <tr><td class="xn">Biceps (Myo-reps)</td><td class="xs">2</td><td class="xr">10 + 3-5</td><td class="xi">N/A</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 3</div><div class="dn">SL Broad Jump + Fly 10 + Front Squat + Nordic Curl</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>W1 / W2 / W3 Load</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn"><a href="https://www.youtube.com/watch?v=K9Tz48XYryM" target="_blank">Single Leg Broad Jump</a></td><td class="xs">4</td><td class="xr">3L + 3R</td><td class="xi">BW / Explosive</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Fly 10 Sprint</td><td class="xs">1</td><td class="xr">6–8</td><td class="xi">10m build / 10m fly</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Phase 2+: 15m build. Phase 3+: 15m fly.</td></tr>
+              <tr><td class="xn">Front Squat — Top Set</td><td class="xs">1</td><td class="xr">W1: 5 reps / W2: 5 reps / W3: 5 reps</td><td class="xi">W1: RPE 7 / W2: RPE 8.5 / W3: RPE 10</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Front Squat — Back-off</td><td class="xs">3</td><td class="xr">W1: 7 reps / W2: 5 reps / W3: 3 reps</td><td class="xi">15-20% less all weeks</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Nordic Hamstring Curl</td><td class="xs">4</td><td class="xr">4–6</td><td class="xi">BW / 3-5s lowering</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Band-assisted or push-up-assisted if needed</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 4</div><div class="dn">AEROBIC WORK — Steady State Only</div>
+            <div class="dk"><span class="kpi kAER">AEROBIC</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <div style="padding:20px">
+              <div class="co co-y"><strong>Steady State Aerobic — All Phases, All Weeks</strong><br><br>Borg RPE 9-13 (≈118-153 BPM). Minimum 20 minutes, up to 45 min.<br>Progress by DURATION first, then intensity.<br><br>Options: stationary bike, airdyne, run, row, sled/prowler<br><br>Key rule: Sustain the effort continuously. Don't go too hard and stop at 8 min — that defeats the purpose. Think "heart &amp; lungs," not muscle burn.</div>
+            </div>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 5</div><div class="dn">Upper — Explosive Push Up + Push Press + Pendlay Row + Wtd Dips</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load (All Weeks)</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn"><a href="https://youtu.be/18B0ngz0ZyE" target="_blank">Explosive Push Up onto Box</a></td><td class="xs">4</td><td class="xr">2</td><td class="xi">BW</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Push Press</td><td class="xs">4</td><td class="xr">4</td><td class="xi">60-70%</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Explosive leg drive + press</td></tr>
+              <tr><td class="xn"><a href="https://www.youtube.com/watch?v=2sv4O_cyG9g" target="_blank">Pendlay Row</a></td><td class="xs">4</td><td class="xr">6–8</td><td class="xi">RPE 7–8</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Alt: machine row</td></tr>
+              <tr><td class="xn">Weighted Dips</td><td class="xs">4</td><td class="xr">8–10</td><td class="xi">10-15% BW</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span> Alt: BW or assisted</td></tr>
+              <tr><td class="xn">Shoulders (Myo-reps)</td><td class="xs">2</td><td class="xr">10 + 3-5</td><td class="xi">N/A</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dh" onclick="togD(this)">
+            <div class="dl">DAY 6</div><div class="dn">Seated Broad Jump + Hang Power Clean + Back Squat (AMRAP) + BB RDL</div>
+            <div class="dk"><span class="kpi kPOWER">POWER</span><span class="kpi kSTR">STR</span></div><span class="dchev">▶</span>
+          </div>
+          <div class="db col">
+            <table class="xt"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>W1 / W2 / W3 Load</th><th>Rest</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="xn">Seated Broad Jump (from parallel)</td><td class="xs">1</td><td class="xr">10-12 min</td><td class="xi">BW / Explosive</td><td class="xrest">As needed</td><td class="xnote"><span class="kpi kPOWER">POWER</span></td></tr>
+              <tr><td class="xn">Hang Power Clean</td><td class="xs">3–5</td><td class="xr">4</td><td class="xi">60-65% all weeks</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kPOWER">POWER</span> Alt: Hang Clean Pull</td></tr>
+              <tr><td class="xn">Back Squat — Top Set</td><td class="xs">1</td><td class="xr">5</td><td class="xi">W1: RPE 7 / W2: RPE 8.5 / W3: RPE 10</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Back Squat — Back-off</td><td class="xs">2</td><td class="xr">W1: 7 reps / W2: 5 reps / W3: 3 reps</td><td class="xi">W1: 20% less / W2: 15% less / W3: 10% less</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kSTR">STR</span></td></tr>
+              <tr><td class="xn">Back Squat — AMRAP</td><td class="xs">1</td><td class="xr">AMRAP</td><td class="xi">Same as back-off sets</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span> Leave 1-2 in tank</td></tr>
+              <tr><td class="xn">BB RDL</td><td class="xs">3–4</td><td class="xr">6–8</td><td class="xi">RPE 7–8 all weeks</td><td class="xrest">Full</td><td class="xnote"><span class="kpi kMIXED">MIXED</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASES 2-3 UNIT SUMMARY -->
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 2 — Block Variation (Weeks 4–6)</div>
+        <div class="pw">KEY CHANGES FROM PHASE 1</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div style="padding:20px">
+          <div class="co co-b"><strong>Jumps:</strong> 5-7 step approach (vs 3-5). <a href="https://www.youtube.com/watch?v=K9Tz48XYryM" target="_blank" style="color:var(--accent)">Depth Broad Jumps</a> from 6" box (W4) → 10" (W5) → 14" (W6). <a href="https://www.youtube.com/watch?v=m_w_aekO8qA" target="_blank" style="color:var(--accent)">Single Leg Bounds</a> 5/5. Heiden jumps. Multi-directional hurdle jumps.</div>
+          <div class="co co-b" style="margin-top:12px"><strong>Sprints:</strong> 15-20m distances (was 10-20m). 3 reps of each distance per set.</div>
+          <div class="co co-b" style="margin-top:12px"><strong>Olympic Lifts:</strong> Block Snatch below knee 70-75% (Day 1), Block Clean at knee 65-70% (Day 6), BTN Jerk 70-75% (Day 5). Drop Push Up replaces Explosive Push Up onto Box. Strict OHP replaces Push Press.</div>
+          <div class="co co-b" style="margin-top:12px"><strong>Strength Key Change — Day 1:</strong> <a href="https://www.youtube.com/watch?v=VGLSHLLGXZE" target="_blank" style="color:var(--accent)">Anderson Squat</a> (1-2" above parallel) replaces Box Squat. Stiff Leg Deadlift replaces SL RDL.<br><strong>Day 6:</strong> Back Squat: 1 giant set of 25 reps at 70-75% (volume accumulation day) replaces RPE-based top/back-off sets. Single Leg GHD Hip Extension replaces BB RDL.</div>
+        </div>
+      </div>
+    </div>
+    <div class="prog">
+      <div class="ph" onclick="togP(this)">
+        <div class="pt2">PHASE 3 — Olympic Complexes &amp; Max Effort (Weeks 7–9)</div>
+        <div class="pw">PEAK PHASE · BUILD TO HEAVY</div>
+        <span class="pchev">▼</span>
+      </div>
+      <div class="pb col">
+        <div style="padding:20px">
+          <div class="co co-r"><strong>Jumps:</strong> Self-select approach distance (5-7 step, full autonomy) — still 20 total reps. <a href="https://www.youtube.com/watch?v=BpPIVtnr5-s" target="_blank" style="color:var(--accent)">Standing Triple Jump</a> (Day 3, 8-12 attempts). Depth Jump + Broad Jump over hurdle at 14" box height (Day 6, 10-12 min). <a href="https://youtu.be/3oQ4zokLc-Q" target="_blank" style="color:var(--accent)">Depth Push Up</a> (4-6 sets × 2 reps) replaces all explosive push-up variations.</div>
+          <div class="co co-r" style="margin-top:12px"><strong>Olympic Progressions (Day 1 snatch / Day 6 clean):</strong><br>W7 → 3-5 sets × 2+2 @ 65-75% | W8 → 3-5 sets × 2+1 @ 75-85% | W9 → 3-5 sets × 1+1 build to heavy.<br>Jerk (Day 5): split or power, 4×3 @ 70-75% all weeks.</div>
+          <div class="co co-r" style="margin-top:12px"><strong>Strength — key changes:</strong> Day 1 hinge = Sumo RDL (3-4×6-8 RPE 7-8) replacing SL RDL. Day 2 = Incline Press from Pins (4×4 RPE 7-8) + Wtd Pull Up top set (1×3-1 rep RPE 9 descending) + Wtd Pull Up back-off (4×4-6 @ 15-20% BW) + Lateral Raise W7 / DB Muscle Snatch W8-9. Day 5 = Jerk + Chest Supported DB Row + <a href="https://www.youtube.com/shorts/OV2GLz6pX-A" target="_blank" style="color:var(--accent)">Drop Dips/Plyo Dips</a> (4×6-8 BW) + Band 100s for shoulders. Day 6 = <a href="https://www.youtube.com/watch?v=aL_EwRLMmUE" target="_blank" style="color:var(--accent)">Drop RDL fast eccentric</a> (3-4×6-8 RPE 7) replaces BB RDL. Back Squat Day 6: W7 → 1×3 RPE 7 top + 2×4-5 back-off + AMRAP; W8 → 1×2 RPE 8 + 2×2 back-off + AMRAP; W9 → 1×1 RPE 10 + 2×1-2 back-off + AMRAP.</div>
+          <div class="co co-b" style="margin-top:12px"><strong>Week 9 — Test Week:</strong> Both Olympic lifts build to heavy (no percentage prescription). Back Squat: 1 rep at RPE 10 → 1-2 back-off reps at 10% less → 1 AMRAP set. Front Squat: 1 rep at RPE 10 → 3 back-off reps at 15% less. This is the performance peak.</div>
+        </div>
+      </div>
+    </div>
+    <div class="co co-y"><strong>Exercise Video Links (HOSS+UNIT):</strong> <a href="https://youtu.be/18B0ngz0ZyE" target="_blank" style="color:var(--accent)">Explosive Push Up onto Box</a> · <a href="https://youtu.be/McdvOZUllPU" target="_blank" style="color:var(--accent)">Drop Push Up</a> · <a href="https://youtu.be/3oQ4zokLc-Q" target="_blank" style="color:var(--accent)">Depth Push Up</a> · <a href="https://www.youtube.com/watch?v=2sv4O_cyG9g" target="_blank" style="color:var(--accent)">Pendlay Row</a> · <a href="https://www.youtube.com/shorts/OV2GLz6pX-A" target="_blank" style="color:var(--accent)">Plyo Dip</a> · <a href="https://youtu.be/UdHyxVa1Kjo" target="_blank" style="color:var(--accent)">DB Muscle Snatch</a> · <a href="https://www.youtube.com/watch?v=K9Tz48XYryM" target="_blank" style="color:var(--accent)">SL Broad Jump</a> · <a href="https://www.youtube.com/watch?v=VGLSHLLGXZE" target="_blank" style="color:var(--accent)">Anderson Squat</a> · <a href="https://www.youtube.com/watch?v=m_w_aekO8qA" target="_blank" style="color:var(--accent)">SL Bounds</a> · <a href="https://www.youtube.com/watch?v=BpPIVtnr5-s" target="_blank" style="color:var(--accent)">Standing Triple Jump</a> · <a href="https://www.youtube.com/watch?v=aL_EwRLMmUE" target="_blank" style="color:var(--accent)">Drop RDL</a> · <a href="https://youtu.be/B3ewxhXphnI" target="_blank" style="color:var(--accent)">SL GHD Hip Extension</a></div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- CONDITIONING ENGINE            -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-cond">
+    <div class="sh"><div class="sn">06</div><div><div class="st">CONDITIONING <span>ENGINE</span></div><div class="sm">Aerobic Base · Energy Systems · Methods &amp; Protocols</div></div></div>
+
+    <div class="bq"><span>"Don't neglect conditioning. The lack of conditioning can and usually will be exposed</span> more than lack of strength/muscle." — Will Ratelle</div>
+
+    <div class="tbar">
+      <button class="tbtn active" onclick="tab(this,'cn-h')">Hierarchy &amp; Methods</button>
+      <button class="tbtn" onclick="tab(this,'cn-tempo')">Tempo Runs</button>
+      <button class="tbtn" onclick="tab(this,'cn-intervals')">Intervals &amp; Lactate</button>
+    </div>
+
+    <div class="tc active" id="cn-h">
+      <h2>Conditioning Hierarchy (Least → Most Stressful)</h2>
+      <ul class="fl">
+        <li class="fi"><div class="fn">1</div><div><div class="ftt">Steady State Aerobic <span class="kpi kAER" style="font-size:10px;vertical-align:middle">AEROBIC</span></div><div class="fd2">Zone 2 work at Borg RPE 9-13 (~118-153 BPM). 20-45 min continuous. Most restorative of all methods. Bike, row, sled, run. Foundation of recovery and adaptation. Progress duration first, then intensity. Primary conditioning in HOSS+UNIT.</div></div></li>
+        <li class="fi"><div class="fn">2</div><div><div class="ftt">Prowler/Sled Push <span class="kpi kAER" style="font-size:10px;vertical-align:middle">AEROBIC</span></div><div class="fd2">Low velocity, non-compressive load. Heart &amp; lungs stimulus — not muscular burning. 10-20 min total. Can speak in short sentences. Load light enough to keep moving at a walking/jogging pace. Great for athletes doing lots of high-speed sprint work.</div></div></li>
+        <li class="fi"><div class="fn">3</div><div><div class="ftt">Tempo Runs <span class="kpi kVO2" style="font-size:10px;vertical-align:middle">VO₂MAX</span></div><div class="fd2">65-75% max speed. 60-150m intervals. 4-12 reps, 1-4 sets. 30-50s between reps, 1-2 min between sets. Maintains sprint mechanics at low intensity. Builds hamstring structure and foot/ankle resilience. 1-3×/week max. <a href="https://www.youtube.com/watch?v=TpmzpMui9do" target="_blank" style="color:var(--accent)">▶ Watch</a></div></div></li>
+        <li class="fi"><div class="fn">4</div><div><div class="ftt">Submaximal Repeated Sprints <span class="kpi kVO2" style="font-size:10px;vertical-align:middle">VO₂MAX</span></div><div class="fd2">80-90% best effort at 10-25 yards. 10-15 reps. Brisk walk/jog back as rest. Faster than tempo runs but not maximal. Maintains sprint pattern at higher speeds. Think of it as faster, shorter tempo runs. Used in Launch 2.0 Phase 4.</div></div></li>
+        <li class="fi"><div class="fn">5</div><div><div class="ftt">Float-Fly Sprints <span class="kpi kVO2" style="font-size:10px;vertical-align:middle">VO₂MAX</span></div><div class="fd2">Alternate 65-75% tempo sections with near-maximal effort sprint sections. Best on football field — 20 yards each, 100 yards total per rep. 30-45 sec rest between reps. Great for conditioning without full sprint recovery demands. Launch 2.0 Phase 2-3.</div></div></li>
+        <li class="fi"><div class="fn">6</div><div><div class="ftt">Bike Intervals <span class="kpi kLT" style="font-size:10px;vertical-align:middle">LACTATE TH.</span></div><div class="fd2">Two options: (A) 10-20 reps × 10-15 sec at 65-75% effort, 45-60s rest — high volume, moderate intensity. (B) 6-10 reps × 10 sec at 75-85% effort, 20s rest — lower volume, higher intensity. Less joint stress than running. Launch 2.0 Phases 2-4.</div></div></li>
+        <li class="fi"><div class="fn">7</div><div><div class="ftt">Lactate Sprints <span class="kpi kLT" style="font-size:10px;vertical-align:middle">LACTATE TH.</span></div><div class="fd2">Near-maximal 20-45 sec efforts on airdyne/ski erg/rower. 3-5 reps, 1:3 to 1:6 work:rest. Preferred over running for joint stress reasons. Used sparingly. Best for rapid body composition change or for non-sport-specific athletes. NOT recommended for athletes already playing frequently.</div></div></li>
+      </ul>
+      <div class="co co-b"><strong>Steady State Running Guideline:</strong> 2-3 miles at ~8:30 pace, 1-2x/week is a solid starting place. The common mistake: going too hard (unsustainable) and stopping at 8 min. That's anaerobic threshold work, not steady state aerobic. Sustain for 15+ minutes continuously.</div>
+    </div>
+
+    <div class="tc" id="cn-tempo">
+      <h2>Tempo Run Protocol</h2>
+      <div style="overflow-x:auto">
+        <table class="xt">
+          <thead><tr><th>Intensity</th><th>Distance</th><th>Reps/Set</th><th>Sets</th><th>Rest (Reps)</th><th>Rest (Sets)</th><th>Surface</th><th>Frequency</th></tr></thead>
+          <tbody>
+            <tr><td class="xi">65-75% max speed<br>Maintain sprint mechanics, stay relaxed</td><td>60-150m</td><td class="xr">4-12</td><td class="xr">1-4</td><td class="xrest">30-50 sec</td><td class="xrest">1-2 min</td><td>Grass/Turf/Track</td><td>1-3×/week</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="co co-y"><strong>Why Tempo Runs:</strong> Maintains sprint mechanics at lower intensity. Builds hamstring structural integrity and foot/ankle complex resilience. Increased capillary density. Heat generation capacity in muscles. Restorative when done at correct intensity. <a href="https://www.youtube.com/watch?v=TpmzpMui9do" target="_blank" style="color:var(--accent)">▶ Video guide</a></div>
+    </div>
+
+    <div class="tc" id="cn-intervals">
+      <h2>Bike Intervals</h2>
+      <div style="overflow-x:auto">
+        <table class="xt">
+          <thead><tr><th>Option</th><th>Sets</th><th>Reps</th><th>Work Duration</th><th>Intensity</th><th>Rest</th></tr></thead>
+          <tbody>
+            <tr><td>A — High Volume</td><td class="xr">1–2</td><td class="xr">10–20</td><td class="xi">10-15 sec</td><td class="xi">65-75% effort</td><td class="xrest">45-60 sec</td></tr>
+            <tr><td>B — High Intensity</td><td class="xr">1–2</td><td class="xr">6–10</td><td class="xi">10 sec</td><td class="xi">75-85% effort</td><td class="xrest">20 sec</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Lactate Sprint Protocol (Airdyne)</h2>
+      <div style="overflow-x:auto">
+        <table class="xt">
+          <thead><tr><th>Work</th><th>Reps</th><th>Work:Rest</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>20-30 sec near max</td><td class="xr">3-5</td><td class="xi">1:3 to 1:6</td><td>30s work → 2 min rest</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="co co-y"><strong>Conditioning by Program:</strong><br><strong>Hoss Project</strong> — No conditioning prescribed. Add low-intensity restorative work if desired (tempo runs, prowler, airdyne).<br><strong>Launch 2.0</strong> — 1.5 mile easy run after sprint days (Phases 1-4). Tempo runs Phase 1-3. Float-fly Phase 2-3. Submaximal repeated sprints Phase 4. Optional lactate bike Phase 3.<br><strong>HOSS+UNIT</strong> — Dedicated Day 4 every week. Borg 9-13 for 20-45 min. Progress duration before intensity.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- OLYMPIC LIFTING                -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-oly">
+    <div class="sh"><div class="sn">07</div><div><div class="st">OLYMPIC LIFTING <span>GUIDE</span></div><div class="sm">Why, When, and How to Implement</div></div></div>
+
+    <div class="bq"><span>"The Olympic lifts offer many unique training stimuli</span> that truly cannot be replicated via any other exercise." — Will Ratelle</div>
+    <div class="co co-y"><strong>Bottom line:</strong> If you don't want to use them, don't — but Ratelle explicitly states this would be a significant loss. If you can't perform them fully, modify to pulls (not skip). Run HOSS+UNIT multiple times using different modifications each cycle.</div>
+
+    <div class="pgrid">
+      <div class="pcard" style="--card-accent:var(--accent)"><div class="pn">1</div><div class="pt">Cleans ARE Your Squats</div><div class="pd">Full cleans at 70-80% of 1RM front squat = sufficient leg strength maintenance stimulus. Use this when explosive performance starts dropping and you need to reduce squat volume without losing the training effect entirely.</div></div>
+      <div class="pcard" style="--card-accent:var(--accent2)"><div class="pn">2</div><div class="pt">Hypertrophy Stimulus</div><div class="pd">Time-under-tension for upper back, traps, posterior shoulder, spinal erectors (all phases of pull), glutes/hamstrings (hinge-to-pull reversal), quads (receiving in full squat). Uniquely hits multiple muscle groups simultaneously.</div></div>
+      <div class="pcard" style="--card-accent:var(--accent3)"><div class="pn">3</div><div class="pt">Upper Body Power in Context</div><div class="pd">Trains upper limbs to be powerful IN CONJUNCTION with lower body and trunk — exactly as in sport. Med ball throws with lower body removed are an inferior substitute for this specific quality.</div></div>
+      <div class="pcard" style="--card-accent:var(--green)"><div class="pn">4</div><div class="pt">Repeated Rate of Force Development</div><div class="pd">A clean/snatch involves multiple distinct high-force efforts in milliseconds: first pull → transition → second pull → turnover → catch. This multi-effort, sequential RFD training cannot be replicated with any other exercise.</div></div>
+      <div class="pcard" style="--card-accent:var(--blue)"><div class="pn">5</div><div class="pt">End Range Mobility Under Load</div><div class="pd">No other exercise trains multiple joints to rapidly move through end ranges at high speed and force simultaneously. In sport, you frequently enter extreme positions under load — cleans/snatches prepare your tissues for this specifically.</div></div>
+      <div class="pcard" style="--card-accent:var(--accent4)"><div class="pn">6</div><div class="pt">Elasticity at Deep Ranges</div><div class="pd">When bar is caught in full squat, elastic rebound is trained at deep joint positions. This is unique — most plyometrics train elasticity at shallow positions. This fills a critical gap and is particularly underrated by most coaches.</div></div>
+      <div class="pcard" style="--card-accent:var(--orange)"><div class="pn">7</div><div class="pt">Tissue Resilience to Contact</div><div class="pd">Catching a heavy clean in front rack position mimics contact sports demands better than anything else in the weight room. Think: catching 140kg clean = deltoid, wrist, and front rack tissue conditioning for contact.</div></div>
+      <div class="pcard" style="--card-accent:var(--red)"><div class="pn">8</div><div class="pt">Conditioning via Complexes</div><div class="pd">Multi-rep complexes (e.g., Javorek complex) alternating between Valsalva bracing and quick recovery breaths mimic the physiological demands of contact sport. Great when running space is unavailable.</div></div>
+    </div>
+
+    <h2>Modification Hierarchy (Don't Skip — Modify)</h2>
+    <div class="co co-b">
+      <strong>Full Clean → Hang Clean → Clean Pull → Hang Clean Pull</strong><br>
+      <strong>Full Snatch → Hang Snatch → Snatch Pull → Hang Snatch Pull</strong><br>
+      <strong>Jerk → Push Jerk → Push Press</strong><br><br>
+      The pull variations retain high-quality training stimulus for posterior chain, traps, and force production — just without the catch/squat phase.
+    </div>
+
+    <h2>Loading Progression Across HOSS+UNIT</h2>
+    <div style="overflow-x:auto">
+      <table class="xt">
+        <thead><tr><th>Phase</th><th>Day 1 Lift</th><th>Load</th><th>Day 6 Lift</th><th>Load</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Hang Power Snatch</td><td class="xi">65-70%</td><td>Hang Power Clean</td><td class="xi">60-65%</td></tr>
+          <tr><td>2</td><td>Block Snatch (below knee)</td><td class="xi">70-75%</td><td>Block Clean (at knee)</td><td class="xi">65-70%</td></tr>
+          <tr><td>3 W7</td><td>Power Snatch + Hang Snatch 2+2</td><td class="xi">65-75%</td><td>Clean Pull + Clean 2+2</td><td class="xi">65-75%</td></tr>
+          <tr><td>3 W8</td><td>Power Snatch + Hang Snatch 2+1</td><td class="xi">75-85%</td><td>Clean Pull + Clean 2+1</td><td class="xi">75-85%</td></tr>
+          <tr><td>3 W9</td><td>Power Snatch + Hang Snatch 1+1</td><td class="xi">Build to heavy</td><td>Clean Pull + Clean 1+1</td><td class="xi">Build to heavy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ -->
+  <!-- TRAINING METHODS               -->
+  <!-- ══════════════════════════════ -->
+  <section class="section" id="s-meth">
+    <div class="sh"><div class="sn">08</div><div><div class="st">TRAINING <span>METHODS</span></div><div class="sm">Comprehensive Method Reference — What's In, What's Not, and Why</div></div></div>
+
+    <div class="cgrid">
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Back-Off Sets</div>
+        <div class="cb"><strong>Protocol:</strong> After heavy top set, reduce 15-20% and perform additional set(s) of higher reps. <strong>Why:</strong> Increases total stimulating reps without additional CNS stress. Most beneficial when loads stay relatively heavy (minimal aerobic demand). Core method in all three programs. <a href="https://www.youtube.com/watch?v=3QuNdcvk8IM" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Rest-Pause Training</div>
+        <div class="cb"><strong>Protocol:</strong> Main set → 15-30s rest → 3-5 additional reps. Weight must be calibrated accurately. Post-pause reps must not exceed 5 reps. <strong>Why:</strong> Allows additional stimulating reps with same load. Requires precise weight selection to be effective. In Hoss: DB row, leg curl, OHP variations. <a href="https://www.youtube.com/watch?v=zbDzae9_F3U" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Myo-Reps</div>
+        <div class="cb"><strong>Protocol:</strong> Initial set 12-20 reps at RIR 1-3 → sets of 3-5 reps with 15-30s rest → continue until you can't complete 5 reps. Choose weight for 4-6 back-off sets. Extension of rest-pause concept. In Hoss: biceps, triceps, rear delt fly, belt squat. <a href="https://www.youtube.com/watch?v=1XJhy1on8YI" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Slow Eccentric / Tempo</div>
+        <div class="cb"><strong>Protocol:</strong> 2-6 second controlled lowering phase. <strong>Why:</strong> Activates mTOR (linked to MPS). Preferentially recruits Type II fibers via passive Titin element. Residual effects last longer than other methods. Used in Hoss on RDL, split squat, incline bench, nordic curl. <a href="https://www.youtube.com/watch?v=V6jGAJmZgtQ" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Long Duration Isometrics</div>
+        <div class="cb"><strong>Protocol:</strong> Hold heavy isometric at long muscle length for 30-60 seconds. Must approach failure at end. <strong>Why:</strong> Reduces oxygenation and metabolite clearance → drives Type II fiber recruitment. Promotes tendon/connective tissue health. Groin plank, isometric lunge, GHR isometric, dip isometric. <a href="https://www.youtube.com/watch?v=lWBRNc5d5AU" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ PAP (Post-Activation Potentiation)</div>
+        <div class="cb"><strong>Protocol:</strong> Heavy lift → lighter/faster exercise. <strong>Best for:</strong> Athletes with 2-3+ years training, explosive types, those approaching "strong enough." Ratelle uses it but cautions: may not drive long-term adaptations beyond consistent training. Use for acute performance peaks if needed.</div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Squatted Plyos</div>
+        <div class="cb"><strong>Protocol:</strong> Jump rhythmically while maintaining low/squatted position — limit full hip/knee extension each jump. <strong>Why:</strong> Trains elastic qualities at deep joint positions. Bridges gap between heavy slow lifting and regular plyos. Used in Launch 2.0 STR 4 Day as warm-up/activation.</div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--green)">
+        <div class="ct">✅ Fast Eccentric (Drop RDL)</div>
+        <div class="cb"><strong>Protocol:</strong> From standing RDL, "drop" bar and hinge quickly to catch it at bottom, then reverse aggressively upward. <strong>Why:</strong> Fast eccentric activates muscle-tendon unit elastic qualities. Trains the stretch-shortening cycle for posterior chain. Launch 2.0 Phase 4, HOSS+UNIT Phase 3. <a href="https://www.youtube.com/watch?v=aL_EwRLMmUE" target="_blank" style="color:var(--accent)">▶ Video</a></div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--red)">
+        <div class="ct">❌ Drop Sets</div>
+        <div class="cb">Not uniquely beneficial vs. other methods. May provide psychological pump satisfaction. No significant advantage for strength or hypertrophy that better methods can't provide more efficiently. Not included in any program.</div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--red)">
+        <div class="ct">❌ Forced Reps</div>
+        <div class="cb">Spotter assistance past failure. Research shows no significant benefit over other hypertrophy methods. Not included in any program. The stimulating reps can be better achieved via rest-pause or myo-reps without the risks of forced reps.</div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--red)">
+        <div class="ct">❌ "Train for Power" (DSI Framework)</div>
+        <div class="cb">Explicitly rejected. Dynamic Strength Index doesn't reliably prescribe training. Trap bar jumps are too light for strength and too slow for speed — they train neither end effectively. Build force via heavy lifting, build velocity via sprinting/jumping. Power takes care of itself.</div>
+      </div>
+      <div class="ccard" style="border-top:2px solid var(--red)">
+        <div class="ct">❌ Band Accelerated Jumps</div>
+        <div class="cb">Don't demand high RFD — no negative consequence for slow force production. Can scale down difficult bounding for beginners/rehab. Provide some psychological benefit (jumping higher with bands). Not included as primary training method. No programs use them as main tool.</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end main -->
+
+<div class="sctop" id="sctop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  el?.classList.add('active');
+  window.scrollTo(0,0);
+  closeSB();
+}
+function togP(hdr){
+  const b=hdr.nextElementSibling,c=hdr.querySelector('.pchev');
+  b.classList.toggle('col');c.classList.toggle('open');
+}
+function togD(hdr){
+  const b=hdr.nextElementSibling,c=hdr.querySelector('.dchev');
+  b.classList.toggle('col');c.classList.toggle('open');
+}
+function tab(btn,id){
+  btn.closest('.tbar').querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const sec=btn.closest('.section');
+  (sec||document).querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+}
+function openSB(){
+  document.getElementById('sb').classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+}
+function closeSB(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('sctop')?.classList.toggle('vis',window.scrollY>400);
+});
+</script>
+</body>
+</html>
